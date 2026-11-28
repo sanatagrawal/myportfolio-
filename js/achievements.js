@@ -102,12 +102,12 @@
       id: "teachme-ai",
       category: "STEM & Academics",
       title: "TeachMe.AI",
-      role: "Creator & Developer",
+      role: "co-creator & co-developer",
       dates: "2026",
       image: "images/achievements/teachme.jpg",
-      summary: `A browser-based 'learn by teaching' app with an in-browser AI - submitted to the Congressional App Challenge.`,
-      long: `TeachMe.AI is a browser-based learn-by-teaching app I built, where you teach an AI student that asks questions and grades your explanations. It runs a large language model entirely in the browser 
-  using WebLLM and WebGPU - no backend required. I submitted it to the Congressional App Challenge.`,
+      summary: `A browser-based 'learn by teaching' app with an in-browser AI.`,
+      long: `TeachMe.AI is a browser-based learn-by-teaching app that I and a few friends built; you teach an AI student that asks questions and grades your explanations. It runs a large language model entirely in the browser 
+  using WebLLM and WebGPU - no backend required.`,
       details: [
         `Browser-based learn-by-teaching app with an in-browser AI student (WebLLM / WebGPU).`,
         `Runs fully client-side - no backend or API keys.`,
@@ -123,13 +123,13 @@
       dates: "Jun-Aug 2026",
       image: "images/achievements/zerorobotics.jpg",
       summary: `Helped launch a VH chapter, taught 15 kids to code, and won Best Video nationally.`,
-      long: `I helped spearhead bringing an MIT Zero Robotics chapter to Vernon Hills. I taught 15 children block-coding basics and coding exploration along with ASTROBEE gameplay rules and strategy, plus a brief 
-  introduction to C++. Our team won Best Video at the national MIT Zero Robotics competition - the concept and editing were mine.`,
+      long: `I was a part of a team that led an MIT Zero Robotics chapter in Vernon Hills. I taught 15 children block-coding basics and coding exploration in a local library along with ASTROBEE gameplay rules and strategy, plus a brief 
+  introduction to C++. Our team won Best Video at the national MIT Zero Robotics competition.`,
       details: [
-        `Spearheaded bringing an MIT Zero Robotics chapter to Vernon Hills.`,
+        `Helped bring a successful MIT Zero Robotics program to Vernon Hills.`,
         `Taught 15 children block-coding basics, coding exploration, and ASTROBEE strategy.`,
-        `Brief intro to C++.`,
-        `Won Best Video at the national MIT Zero Robotics competition - my idea and editing.`,
+        `Brief intro to C++ in a local library.`,
+        `Won Best Video at the national MIT Zero Robotics competition - my editing.`,
       ],
       gallery: ["images/achievements/zerorobotics-1.jpg", "images/achievements/zerorobotics-2.jpg"],
     },
@@ -140,12 +140,12 @@
       role: "Volunteer & Choreographer",
       dates: "Annual, began in Aug 2023",
       image: "images/achievements/ramayan.jpg",
-      summary: `Choreograph and teach Ramayan dances to 10 kids each year at the Hindu Mandir of Lake County.`,
-      long: `Each year at the Hindu Mandir of Lake County, I volunteer with the Ramayan youth program - eight weeks a year, four hours a week. I choreograph and teach dances to ten children depicting scenes from 
-  the Ramayan, including Sita Swayamvara, Sita Haran, and Kumbhakaran, and handle backstage work, setup, costumes, props, logistics, and stage management.`,
+      summary: `Choreograph and teach Ramayan dances to 10-15 kids each year at the Hindu Mandir of Lake County.`,
+      long: `Each year at the Hindu Mandir of Lake County, I volunteer with the Ramayan youth program - eight weeks a year, four hours a week. I choreograph and teach dances to several children depicting scenes from 
+  the Ramayan, including Sita Swayamvara, Sita Haran, and Kumbhakaran. I also handle backstage work, setup, costumes, props, logistics, and stage management.`,
       details: [
         `Annually, 8 weeks a year, 4 hours/week.`,
-        `Choreographed and taught dances to 10 children (Sita Swayamvara, Sita Haran, Kumbhakaran).`,
+        `Choreographed and taught dances to several children (Sita Swayamvara, Sita Haran, Kumbhakaran).`,
         `Backstage work, setup, snack distribution, costume + prop management, logistics, and stage management.`,
       ],
       gallery: ["images/achievements/ramayan-1.jpg", "images/achievements/ramayan-2.jpg"],
@@ -158,8 +158,8 @@
       dates: "Annual, began in Jan 2026",
       image: "images/achievements/uchicago.jpg",
       summary: `Proctor and grade events at UChicago's Division B tournament (20+ schools); 12+ service hours.`,
-      long: `I volunteer each year at the University of Chicago's Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft - scoring teams on times and design 
-  and calculating results - and grade Circuit Lab tests, calculating final scores and standings. I have logged 12+ hours of service.`,
+      long: `I volunteer each year at the University of Chicago's Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft, scoring teams on times and design 
+  and calculating results. I also helped grade Circuit Lab tests, calculating final scores and standings. I have logged 12+ hours of service.`,
       details: [
         `Volunteer yearly at UChicago's Division B tournament (20+ schools).`,
         `Event Proctor of Hovercraft - scored teams on times, design, etc., and calculated results.`,
@@ -175,12 +175,12 @@
       role: "Marketing Committee",
       dates: "June 2026-present",
       image: "images/achievements/kitoutreach.jpg",
-      summary: `Marketing-committee member for a registered 501(c)(3); run social media and support bake sales.`,
+      summary: `Marketing-committee member for a registered 501(c)(3); run social media and support bake sales and other community events.`,
       long: `I am a member of the marketing committee for The Kit Outreach, a registered 501(c)(3) nonprofit. I design, edit, and post engaging social-media content on the organization's official Instagram, and I 
   have baked for and attended 4+ bake sales and community events.`,
       details: [
         `Member of the marketing committee for a registered 501(c)(3) nonprofit.`,
-        `Attended / baked for 4+ bake sales and community events.`,
+        `Attended / baked for / promoted 4+ bake sales and community events.`,
         `Design, edit, and post social-media content on the official Instagram.`,
       ],
       gallery: ["images/achievements/kit-1.jpg", "images/achievements/kit-2.jpg"],
@@ -188,14 +188,15 @@
     {
       id: "track-field",
       category: "Athletics",
-      title: "Club Track & Field",
-      role: "Athlete - NFront Athletics",
+      title: "Club + School Track & Field",
+      role: "Athlete",
       dates: "Year-round, since 6th grade. Club since 9th grade",
       image: "images/achievements/track.jpg",
-      summary: `Train year-round with NFront Athletics - up to 4x a week over the summer.`,
+      summary: `Train year-round with NFront Athletics - up to 4x a week over the summer. Additionally, JV member of VHHS track team.`,
       long: `I train year-round with NFront Athletics club track and field - three times a week for three hours in the off-season, ramping up to four times a week for six hours during the summer.`,
       details: [
         `Off-season: 3 times a week, 3 hours/week.`,
+        `School: 5-6 times a week, 9 hours/week.`,
         `Summer: 4 times a week, 6 hours/week.`,
       ],
       gallery: ["images/achievements/track-1.jpg"],
