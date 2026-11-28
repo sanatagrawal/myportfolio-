@@ -7,52 +7,62 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
   </head>
   <body>
   
     <!-- NAV -->
     <nav class="nav">
-      <a href="#top" class="brand">Sanat Agrawal</a>
+      <a href="#top" class="brand">SANAT</a>
       <div class="nav-links">
         <a href="#about">About</a>
         <a href="#work">Achievements</a>
+        <a href="#life">Life</a>
         <a href="#contact">Contact</a>
       </div>
     </nav>
-
+  
     <!-- HERO -->
     <header class="hero" id="top">
-      <p class="hero-eyebrow">Student · Builder · Learner</p>
+      <p class="hero-eyebrow">Student · Builder · Musician</p>
       <h1>Sanat Agrawal</h1>
       <p class="hero-sub">
-        Builder of things. Curious about everything.
+        Builder of things. Classical musician. Curious about everything.
       </p>
       <div class="hero-cta">
         <a href="#work" class="btn btn-dark">See my work</a>
         <a href="#about" class="btn btn-ghost">About me</a>
       </div>
     </header>
-
+  
     <!-- ABOUT -->
     <section id="about" class="section">
       <h2 class="section-title">About</h2>
       <p class="about-text">
-        Write two or three sentences about yourself here — who you are,
-        what drives you, and what you're working toward. Keep it warm and
-        concise. This is the first thing people read after your name.
+        I'm a high school student from the Chicagoland area who loves building
+        things, performing Hindustani classical music, and competing in science
+        and math. Write a couple more sentences here in your own voice.
       </p>
     </section>
   
     <!-- ACHIEVEMENTS -->
     <section id="work" class="section">
       <div class="section-head">
-        <h2 class="section-title">Achievements &amp; Activities</h2>
-        <p class="section-note">A few things I'm proud of.</p>
+        <h2 class="section-title">Achievements</h2>
+        <p class="section-note">Things I'm proud of.</p>
       </div>
       <div id="achievement-grid" class="grid"></div>
     </section>
-
+  
+    <!-- LIFE (photo gallery) -->
+    <section id="life" class="section">
+      <div class="section-head">
+        <h2 class="section-title">Life</h2>
+        <p class="section-note">A few moments outside of all that.</p>
+      </div>
+      <div id="photo-grid" class="photo-grid"></div>
+    </section>
+  
     <!-- FOOTER -->
     <footer id="contact" class="footer">
       <h2 class="footer-title">Let's connect</h2>
@@ -63,8 +73,9 @@
       </div>
       <p class="footer-copy">© 2026 Sanat Agrawal</p>
     </footer>
-
+  
     <script src="js/achievements.js"></script>
+    <script src="js/photos.js"></script>
     <script src="js/main.js"></script>
   </body>
   </html>
