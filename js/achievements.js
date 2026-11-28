@@ -190,7 +190,7 @@
       category: "Athletics",
       title: "Club Track & Field",
       role: "Athlete - NFront Athletics",
-      dates: "Year-round",
+      dates: "Year-round, since 6th grade. Club since 9th grade",
       image: "images/achievements/track.jpg",
       summary: `Train year-round with NFront Athletics - up to 4x a week over the summer.`,
       long: `I train year-round with NFront Athletics club track and field - three times a week for three hours in the off-season, ramping up to four times a week for six hours during the summer.`,
