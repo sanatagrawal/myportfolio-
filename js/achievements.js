@@ -5,7 +5,7 @@
       id: "hindustani-music",
       category: "Music & Arts",
       title: "Hindustani Classical Music",
-      role: "Vocalist & Performer",
+      role: "Tabla player",
       dates: "2022 - Present",
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
