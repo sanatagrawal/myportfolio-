@@ -29,33 +29,17 @@
       role: "Social Media Manager & 1st Violin",
       dates: "2024 - Present",
       image: "images/achievements/orchestra.jpg",
-      summary: `Run the Instagram for VHHS's top orchestra - 215K+ views, 15K+ likes - while playing 1st violin.`,
-      long: `I manage the Instagram presence for Symphony Orchestra, the highest-level ensemble at Vernon Hills High School, creating reels, posts, and flyers that promote concerts and build awareness. My content 
-  has reached over 215,000 views and 15,000 likes. I also play first violin in the ensemble.`,
+      summary: `Run the Instagram for VHHS's top orchestra - 230K+ views, 16K+ likes - while playing 1st violin.`,
+      long: `I co-manage the Instagram presence for Symphony Orchestra, the highest-level ensemble at Vernon Hills High School, creating reels, posts, and flyers that promote concerts and build awareness. My content 
+  has reached over 230,000 views and 16,000 likes. I also play first violin in the ensemble.`,
       details: [
         `Manage Instagram for Symphony Orchestra, the highest-level orchestra at VHHS.`,
         `Create engaging reels, posts, and flyers to promote events and awareness.`,
         `1st violin / outside.`,
-        `215,000+ views on Instagram.`,
-        `15,000+ likes.`,
+        `230,000+ views on Instagram.`,
+        `16,000+ likes.`,
       ],
       gallery: ["images/achievements/orchestra-1.jpg", "images/achievements/orchestra-2.jpg"],
-    },
-    {
-      id: "music-competitions",
-      category: "Music & Arts",
-      title: "Music Competitions",
-      role: "Competitor",
-      dates: "2025 - 2026",
-      image: "images/achievements/competition.jpg",
-      summary: `National classical-music competitions including Ghandarva Mahavidyala and YoungArts.`,
-      long: `I compete in classical music competitions at the regional and national level, including the Ghandarva Mahavidyala Hindustani Classical Music Competition (awaiting scoring) and the YoungArts 
-  competition in classical music.`,
-      details: [
-        `Ghandarva Mahavidyala Hindustani Classical Music Competition: awaiting scoring.`,
-        `YoungArts competition (classical music).`,
-      ],
-      gallery: ["images/achievements/competition-1.jpg"],
     },
     {
       id: "miniature-design",
