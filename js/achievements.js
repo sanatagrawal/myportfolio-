@@ -6,7 +6,7 @@
       category: "Music & Arts",
       title: "Hindustani Classical Music",
       role: "Tabla player",
-      dates: "2022 - Present",
+      dates: "Sep 2018 - Present",
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
       long: `I have trained in Hindustani classical vocal music for years and perform regularly across the Chicagoland area - at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
@@ -27,7 +27,7 @@
       category: "Music & Arts",
       title: "Symphony Orchestra",
       role: "Social Media Manager & 1st Violin",
-      dates: "2024 - Present",
+      dates: "Aug 2026 - Present",
       image: "images/achievements/orchestra.jpg",
       summary: `Run the Instagram for VHHS's top orchestra - 230K+ views, 16K+ likes - while playing 1st violin.`,
       long: `I co-manage the Instagram presence for Symphony Orchestra, the highest-level ensemble at Vernon Hills High School, creating reels, posts, and flyers that promote concerts and build awareness. My content 
@@ -65,7 +65,7 @@
       category: "STEM & Academics",
       title: "Science Olympiad",
       role: "Division B & C Competitor",
-      dates: "2023 - Present",
+      dates: "2022 - Present",
       image: "images/achievements/scioly.jpg",
       summary: `State medalist (Codebusters); frequent invitational & regional medalist in Hovercraft and Experimental Design.`,
       long: `I compete in Science Olympiad across Divisions B and C in Hovercraft, Codebusters, and Experimental Design. I medal regularly at invitationals and regionals across the Chicagoland area and am a state 
@@ -87,7 +87,7 @@
       category: "STEM & Academics",
       title: "Math Team",
       role: "State Qualifier",
-      dates: "2023 - Present",
+      dates: "2022 - Present",
       image: "images/achievements/mathteam.jpg",
       summary: `State qualifier with regular top-3 team finishes at NSML competitions.`,
       long: `I am a member of the school math team and a state qualifier. I attend weekly practices and compete in NSML competitions, where our team regularly places in the top three.`,
@@ -103,7 +103,7 @@
       category: "STEM & Academics",
       title: "TeachMe.AI",
       role: "Creator & Developer",
-      dates: "2025",
+      dates: "2026",
       image: "images/achievements/teachme.jpg",
       summary: `A browser-based 'learn by teaching' app with an in-browser AI - submitted to the Congressional App Challenge.`,
       long: `TeachMe.AI is a browser-based learn-by-teaching app I built, where you teach an AI student that asks questions and grades your explanations. It runs a large language model entirely in the browser 
@@ -120,7 +120,7 @@
       category: "STEM & Academics",
       title: "MIT Zero Robotics",
       role: "Mentor & Team Member",
-      dates: "2024 - 2025",
+      dates: "Jun-Aug 2026",
       image: "images/achievements/zerorobotics.jpg",
       summary: `Helped launch a VH chapter, taught 15 kids to code, and won Best Video nationally.`,
       long: `I helped spearhead bringing an MIT Zero Robotics chapter to Vernon Hills. I taught 15 children block-coding basics and coding exploration along with ASTROBEE gameplay rules and strategy, plus a brief 
@@ -138,7 +138,7 @@
       category: "Service & Community",
       title: "Ramayan Youth Volunteer",
       role: "Volunteer & Choreographer",
-      dates: "Annual - 8 weeks/yr",
+      dates: "Annual, began in Aug 2023",
       image: "images/achievements/ramayan.jpg",
       summary: `Choreograph and teach Ramayan dances to 10 kids each year at the Hindu Mandir of Lake County.`,
       long: `Each year at the Hindu Mandir of Lake County, I volunteer with the Ramayan youth program - eight weeks a year, four hours a week. I choreograph and teach dances to ten children depicting scenes from 
@@ -155,7 +155,7 @@
       category: "Service & Community",
       title: "UChicago Sci-Oly Volunteer",
       role: "Event Proctor",
-      dates: "Annual",
+      dates: "Annual, began in Jan 2026",
       image: "images/achievements/uchicago.jpg",
       summary: `Proctor and grade events at UChicago's Division B tournament (20+ schools); 12+ service hours.`,
       long: `I volunteer each year at the University of Chicago's Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft - scoring teams on times and design 
@@ -173,7 +173,7 @@
       category: "Service & Community",
       title: "The Kit Outreach",
       role: "Marketing Committee",
-      dates: "Current",
+      dates: "June 2026-present",
       image: "images/achievements/kitoutreach.jpg",
       summary: `Marketing-committee member for a registered 501(c)(3); run social media and support bake sales.`,
       long: `I am a member of the marketing committee for The Kit Outreach, a registered 501(c)(3) nonprofit. I design, edit, and post engaging social-media content on the organization's official Instagram, and I 
