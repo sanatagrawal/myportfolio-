@@ -1,17 +1,7 @@
- // Build one achievement card (with bullet details).
+  // Build one achievement card (with bullet details).
   function makeCard(item) {
     const card = document.createElement("article");
     card.className = "card";
-    const bullets = (item.details || []).map((d) => `<li>${d}</li>`).join("");
-    card.innerHTML = `
-      <img class="card-img" src="${item.image}" alt="${item.title}"
-    const card = document.createElement("article");
-    card.className = "card";
-    const bullets = (item.details || []).map((d) => `<li>${d}</li>`).join("");
-    card.innerHTML = `
-      <img class="card-img" src="${item.image}" alt="${item.title}"
-           onerror="this.removeAttribute('src')" />
-      <div class="card-body">
     const bullets = (item.details || []).map((d) => `<li>${d}</li>`).join("");
     card.innerHTML = `
       <img class="card-img" src="${item.image}" alt="${item.title}"
@@ -36,13 +26,13 @@
     return fig;
   }
 
-  // Render achievements (only on pages that have the grid).
+  // Render achievements (only on pages with that grid).
   const grid = document.getElementById("achievement-grid");
   if (grid && typeof achievements !== "undefined") {
     achievements.forEach((item) => grid.append(makeCard(item)));
   }
 
-  // Render life photos (only on pages that have the photo grid).
+  // Render life photos (only on pages with that grid).
   const pgrid = document.getElementById("photo-grid");
   if (pgrid && typeof photos !== "undefined") {
     photos.forEach((item) => pgrid.append(makePhoto(item)));
