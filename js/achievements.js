@@ -86,7 +86,7 @@
       id: "math-team",
       category: "STEM & Academics",
       title: "Math Team",
-      role: "State Qualifier",
+      role: "Competitor",
       dates: "2022 - Present",
       image: "images/achievements/mathteam.jpg",
       summary: `State qualifier with regular top-3 team finishes at NSML competitions.`,
