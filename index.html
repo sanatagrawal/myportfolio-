@@ -7,76 +7,40 @@
     <link rel="stylesheet" href="css/styles.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Star
-  t+2P&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet" />
   </head>
   <body>
-
-    <!-- NAV -->
     <nav class="nav">
-      <a href="#top" class="brand">SANAT</a>
+      <a href="index.html" class="brand">SANAT</a>
       <div class="nav-links">
-        <a href="#about">About</a>
-        <a href="#work">Achievements</a>
-        <a href="#life">Life</a>
-        <a href="#contact">Contact</a>
+        <a href="about.html">About</a>
+        <a href="achievements.html">Achievements</a>
+        <a href="life.html">Life</a>
+        <a href="contact.html">Contact</a>
       </div>
     </nav>
 
-    <!-- HERO -->
-    <header class="hero" id="top">
+    <header class="hero">
       <p class="hero-eyebrow">Student · Builder · Musician</p>
       <h1>Sanat Agrawal</h1>
       <p class="hero-sub">
         Builder of things. Classical musician. Curious about everything.
       </p>
       <div class="hero-cta">
-        <a href="#work" class="btn btn-dark">See my work</a>
-        <a href="#about" class="btn btn-ghost">About me</a>
+        <a href="achievements.html" class="btn btn-dark">See my work</a>
+        <a href="about.html" class="btn btn-ghost">About me</a>
       </div>
     </header>
 
-    <!-- ABOUT -->
-    <section id="about" class="section">
-      <h2 class="section-title">About</h2>
-      <p class="about-text">
-        I'm a high school student from the Chicagoland area who loves building
-        things, performing Hindustani classical music, and competing in science
-        and math. Write a couple more sentences here in your own voice.
-      </p>
+    <section class="section">
+      <div class="tile-grid">
+        <a href="about.html" class="tile"><h3>About</h3><p>Who I am &amp; my academics.</p></a>
+        <a href="achievements.html" class="tile"><h3>Achievements</h3><p>Everything I've done.</p></a>
+        <a href="life.html" class="tile"><h3>Life</h3><p>Moments outside of it all.</p></a>
+        <a href="contact.html" class="tile"><h3>Contact</h3><p>Let's connect.</p></a>
+      </div>
     </section>
 
-    <!-- ACHIEVEMENTS -->
-    <section id="work" class="section">
-      <div class="section-head">
-        <h2 class="section-title">Achievements</h2>
-        <p class="section-note">Things I'm proud of.</p>
-      </div>
-      <div id="achievement-grid" class="grid"></div>
-    </section>
-
-    <!-- LIFE (photo gallery) -->
-    <section id="life" class="section">
-      <div class="section-head">
-        <h2 class="section-title">Life</h2>
-        <p class="section-note">A few moments outside of all that.</p>
-      </div>
-      <div id="photo-grid" class="photo-grid"></div>
-    </section>
-
-    <!-- FOOTER -->
-    <footer id="contact" class="footer">
-      <h2 class="footer-title">Let's connect</h2>
-      <div class="footer-links">
-        <a href="mailto:you@example.com">Email</a>
-        <a href="https://linkedin.com/in/you" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://github.com/sanatagrawal" target="_blank" rel="noopener">GitHub</a>
-      </div>
-      <p class="footer-copy">© 2026 Sanat Agrawal</p>
-    </footer>
-
-    <script src="js/achievements.js"></script>
-    <script src="js/photos.js"></script>
-    <script src="js/main.js"></script>
+    <footer class="footer-mini">© 2026 Sanat Agrawal</footer>
   </body>
   </html>
