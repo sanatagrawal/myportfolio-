@@ -1,4 +1,4 @@
-  // Build one card from a data entry.
+  // Build one achievement card from a data entry.
   function makeCard(item) {
     const card = document.createElement("article");
     card.className = "card";
@@ -14,9 +14,27 @@
     return card;
   }
 
-  // Render every achievement into the grid.
+  // Build one life photo tile.
+  function makePhoto(item) {
+    const fig = document.createElement("figure");
+    fig.className = "photo";
+    const cap = item.caption
+      ? `<figcaption class="cap">${item.caption}</figcaption>`
+      : "";
+    fig.innerHTML = `
+      <img src="${item.src}" alt="${item.caption || "Life photo"}"
+           onerror="this.removeAttribute('src')" />${cap}`;
+    return fig;
+  }
+
+  // Render achievements.
   const grid = document.getElementById("achievement-grid");
   if (grid && Array.isArray(achievements)) {
     achievements.forEach((item) => grid.append(makeCard(item)));
   }
 
+  // Render life photos.
+  const pgrid = document.getElementById("photo-grid");
+  if (pgrid && typeof photos !== "undefined" && Array.isArray(photos)) {
+    photos.forEach((item) => pgrid.append(makePhoto(item)));
+  }
