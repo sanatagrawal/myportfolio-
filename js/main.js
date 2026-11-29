@@ -29,6 +29,38 @@
     return fig;
   }
 
+  // ---- Auto-gallery: load <base>-1, <base>-2, ... until one is missing ----
+  function autoGallery(thumbPath, wrap) {
+    if (!thumbPath || !wrap) return;
+    const m = thumbPath.match(/^(.*)\.(jpg|jpeg|png)$/i);
+    if (!m) return;
+    const base = m[1];          // e.g. "images/achievements/scioly"
+    const ext = "." + m[2];     // e.g. ".jpg"
+    const MAX = 500;            // safety cap (effectively unlimited)
+    let i = 1, grid = null;
+
+    (function tryNext() {
+      if (i > MAX) return;
+      const src = `${base}-${i}${ext}`;
+      const img = new Image();
+      img.onload = () => {
+        if (!grid) {
+          wrap.innerHTML =
+            `<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid"></div>`;
+          grid = wrap.querySelector(".photo-grid");
+        }
+        const fig = document.createElement("figure");
+        fig.className = "photo";
+        fig.append(img);
+        grid.append(fig);
+        i++;
+        tryNext();            // look for the next number
+      };
+      img.onerror = () => { /* no more photos — stop quietly */ };
+      img.src = src;
+    })();
+  }
+
   // ---- Achievements page: group cards by category ----
   const achRoot = document.getElementById("achievement-root");
   if (achRoot && typeof achievements !== "undefined") {
@@ -58,6 +90,13 @@
   }
 
   // ---- Detail page: render one achievement ----
+  // ---- Life page: render photos ----
+  const pgrid = document.getElementById("photo-grid");
+  if (pgrid && typeof photos !== "undefined") {
+    photos.forEach((item) => pgrid.append(makePhoto(item.src, item.caption)));
+  }
+
+  // ---- Detail page: render one achievement ----
   const detailRoot = document.getElementById("detail-root");
   if (detailRoot && typeof achievements !== "undefined") {
     const id = new URLSearchParams(location.search).get("id");
@@ -70,9 +109,6 @@
     } else {
       document.title = `${item.title} — Sanat Agrawal`;
       const bullets = (item.details || []).map((d) => `<li>${d}</li>`).join("");
-      const gallery = (item.gallery || [])
-        .map((src) => `<figure class="photo"><img src="${src}" alt="${item.title}" onerror="this.removeAttribute('src')" /></figure>`)
-        .join("");
       detailRoot.innerHTML = `
         <p class="hero-eyebrow">${item.category}</p>
         <h1 class="page-title">${item.title}</h1>
@@ -82,6 +118,7 @@
         </div>
         ${item.long ? `<p class="about-text detail-long">${item.long}</p>` : ""}
         ${bullets ? `<ul class="detail-bullets">${bullets}</ul>` : ""}
-        ${gallery ? `<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid">${gallery}</div>` : ""}`;
+        <div id="gallery-wrap"></div>`;
+      autoGallery(item.image, document.getElementById("gallery-wrap"));
     }
   }
