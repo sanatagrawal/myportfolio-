@@ -10,7 +10,7 @@
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
       long: `I have trained in Hindustani classical vocal music for years and perform regularly across the Chicagoland area - at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
-  baithaks alongside Kathak dance. I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus, earning first division with distinction in both theory and practical.`,
+  baithaks alongside Kathak dance. Our charity concerts raised funds for Ashavari (Pandit Swapan Chaudhuri's digital tabla library) and for a new temple for the Odisa Association. I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus, earning first division with distinction in both theory and practical.`,
       details: [
         `Performed at 12+ concerts around Chicagoland, including 2+ charity concerts.`,
         `Guru Poornima + holiday events, temple bhajan sessions, and baithaks with Kathak dance.`,
