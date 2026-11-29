@@ -186,4 +186,13 @@
     position: fixed; top: 14px; right: 24px;
     color: #fff; font-size: 44px; line-height: 1; cursor: pointer;
   }
+  /* ---- Lightbox nav arrows ---- */
+  .lightbox-nav {
+    position: fixed; top: 50%; transform: translateY(-50%);
+    color: #fff; font-size: 56px; line-height: 1; cursor: pointer;
+    padding: 8px 18px; user-select: none; -webkit-user-select: none; opacity: .75;
+  }
+  .lightbox-nav:hover { opacity: 1; }
+  .lightbox-prev { left: 8px; }
+  .lightbox-next { right: 8px; }
 
