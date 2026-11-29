@@ -43,7 +43,7 @@
     },
     {
       id: "miniature-design",
-      category: "Music & Arts",
+      category: "STEM & Academics",
       title: "Miniature Design",
       role: "Builder & Artist",
       dates: "7+ years",
