@@ -167,3 +167,23 @@
     .nav-links a { margin-left: 14px; font-size: 15px; }
     .grid, .photo-grid { grid-template-columns: 1fr; }
   }
+  /* ---- Lightbox (click a photo to view full size) ---- */
+  .photo img { cursor: zoom-in; }
+  .lightbox {
+    display: none;
+    position: fixed; inset: 0; z-index: 100;
+    background: rgba(10,10,14,.92);
+    align-items: center; justify-content: center;
+    padding: 24px; cursor: zoom-out;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-img {
+    max-width: 94vw; max-height: 90vh;
+    object-fit: contain; border-radius: 8px;
+    box-shadow: 0 20px 60px rgba(0,0,0,.5); cursor: default;
+  }
+  .lightbox-close {
+    position: fixed; top: 14px; right: 24px;
+    color: #fff; font-size: 44px; line-height: 1; cursor: pointer;
+  }
+
