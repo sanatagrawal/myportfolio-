@@ -10,7 +10,7 @@
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
       long: `I have trained in Hindustani classical vocal music for years and perform regularly across the Chicagoland area - at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
-  baithaks alongside Kathak dance. Our charity concerts raised funds for Ashavari (Pandit Swapan Chaudhuri's digital tabla library) and for a new temple for the Odisa Association. I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus, earning first division with distinction in both theory and practical.`,
+  baithaks alongside Kathak dance. Our charity concerts raised funds for Ashavari (Pandit Swapan Chaudhuri's digital tabla library) and for a new temple for the Odisa Association. Additionally, I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus.`,
       details: [
         `Performed at 12+ concerts around Chicagoland, including 2+ charity concerts.`,
         `Guru Poornima + holiday events, temple bhajan sessions, and baithaks with Kathak dance.`,
@@ -29,9 +29,9 @@
       role: "Social Media Manager & 1st Violin",
       dates: "Aug 2026 - Present",
       image: "images/achievements/orchestra.jpg",
-      summary: `Run the Instagram for VHHS's top orchestra - 230K+ views, 16K+ likes - while playing 1st violin.`,
-      long: `I co-manage the Instagram presence for Symphony Orchestra, the highest-level ensemble at Vernon Hills High School, creating reels, posts, and flyers that promote concerts and build awareness. My content 
-  has reached over 230,000 views and 16,000 likes. I also play first violin in the ensemble.`,
+      summary: `Run the Instagram for VHHS's top orchestra: 230K+ views, 16K+ likes, and I play 1st violin.`,
+      long: `I co-manage the Instagram presence for Symphony Orchestra, the highest-level ensemble at Vernon Hills High School, creating reels, posts, and flyers that promote concerts and build awareness. Our content 
+  has reached over 230,000 views and 16,000 likes. I also currently play first violin in the ensemble.`,
       details: [
         `Manage Instagram for Symphony Orchestra, the highest-level orchestra at VHHS.`,
         `Create engaging reels, posts, and flyers to promote events and awareness.`,
@@ -49,8 +49,7 @@
       dates: "7+ years",
       image: "images/achievements/miniatures.jpg",
       summary: `7+ years building intricate, functional miniatures from household materials.`,
-      long: `For over seven years I have designed and built intricate miniatures entirely from household materials - including a working camper van with an extending staircase and storage compartments, two large 
-  detailed houses, a stand-alone home-office diorama, functional reclining sofas, clay religious pieces, and a miniature airport complete with jetbridges.`,
+      long: `For over seven years I have designed and built miniatures entirely from household materials, such as cardboard, cardstock, recycled bottle caps, acrylic paint, tinfoil, q-tips, and some ingenuity. Some of my projects include:`,
       details: [
         `A working camper van (moves, extending staircase, storage compartments).`,
         `Two large, detailed houses and a stand-alone home-office diorama.`,
@@ -67,9 +66,9 @@
       role: "Division B & C Competitor",
       dates: "2022 - Present",
       image: "images/achievements/scioly.jpg",
-      summary: `State medalist (Codebusters); frequent invitational & regional medalist in Hovercraft and Experimental Design.`,
-      long: `I compete in Science Olympiad across Divisions B and C in Hovercraft, Codebusters, and Experimental Design. I medal regularly at invitationals and regionals across the Chicagoland area and am a state 
-  medalist, placing 5th in Codebusters (Division B).`,
+      summary: `State medalist division B (Codebusters); frequent invitational & regional medalist in Hovercraft and Experimental Design.`,
+      long: `I compete in Science Olympiad in Division C in Hovercraft, Codebusters, and Experimental Design. I medal regularly at invitationals and regionals across the Chicagoland area and am a state 
+  medalist, having placed 5th in Codebusters (Division B).`,
       details: [
         `Events: Hovercraft, Codebusters, Experimental Design.`,
         `Medal regularly at invitationals + regionals: Palatine HS, Libertyville HS, Northwestern University, McHenry County College, Crystal Lake Central HS.`,
@@ -90,7 +89,7 @@
       dates: "2022 - Present",
       image: "images/achievements/mathteam.jpg",
       summary: `State qualifier with regular top-3 team finishes at NSML competitions.`,
-      long: `I am a member of the school math team and a state qualifier. I attend weekly practices and compete in NSML competitions, where our team regularly places in the top three.`,
+      long: `I am a member of the school math team and was a state team qualifier. I attend weekly practices and compete in NSML competitions, where our team regularly places in the top three.`,
       details: [
         `State qualifier.`,
         `Weekly practices and NSML competitions.`,
@@ -107,10 +106,10 @@
       image: "images/achievements/teachme.jpg",
       summary: `A browser-based 'learn by teaching' app with an in-browser AI.`,
       long: `TeachMe.AI is a browser-based learn-by-teaching app that I and a few friends built; you teach an AI student that asks questions and grades your explanations. It runs a large language model entirely in the browser 
-  using WebLLM and WebGPU - no backend required.`,
+  using WebLLM and WebGPU.`,
       details: [
-        `Browser-based learn-by-teaching app with an in-browser AI student (WebLLM / WebGPU).`,
-        `Runs fully client-side - no backend or API keys.`,
+        `Browser-based learn-by-teaching app with an in-browser AI student ( via WebLLM and WebGPU).`,
+        `Runs fully client-side (no backend or API keys).`,
         `Submitted to the Congressional App Challenge (awaiting scoring), with a public GitHub repo and demo video.`,
       ],
       gallery: ["images/achievements/teachme-1.jpg", "images/achievements/teachme-2.jpg"],
@@ -123,13 +122,13 @@
       dates: "Jun-Aug 2026",
       image: "images/achievements/zerorobotics.jpg",
       summary: `Helped launch a VH chapter, taught 15 kids to code, and won Best Video nationally.`,
-      long: `I was a part of a team that led an MIT Zero Robotics chapter in Vernon Hills. I taught 15 children block-coding basics and coding exploration in a local library along with ASTROBEE gameplay rules and strategy, plus a brief 
+      long: `I was a part of a team that led the creation of an MIT Zero Robotics chapter in Vernon Hills. I helped teach 15 children block-coding basics and coding exploration in a local library along with ASTROBEE gameplay rules and strategy, plus a brief 
   introduction to C++. Our team won Best Video at the national MIT Zero Robotics competition.`,
       details: [
-        `Helped bring a successful MIT Zero Robotics program to Vernon Hills.`,
-        `Taught 15 children block-coding basics, coding exploration, and ASTROBEE strategy.`,
-        `Brief intro to C++ in a local library.`,
-        `Won Best Video at the national MIT Zero Robotics competition - my editing.`,
+        `Helped bring a successful MIT Zero Robotics program to Vernon Hills during the summer of 2026.`,
+        `Taught ~15 children block-coding basics, coding exploration, and ASTROBEE strategy in a local library.`,
+        `Promoted individual exploration and code development.`,
+        `Won Best Video at the national MIT Zero Robotics competition (my editing).`,
       ],
       gallery: ["images/achievements/zerorobotics-1.jpg", "images/achievements/zerorobotics-2.jpg"],
     },
@@ -141,12 +140,13 @@
       dates: "Annual, began in Aug 2023",
       image: "images/achievements/ramayan.jpg",
       summary: `Choreograph and teach Ramayan dances to 10-15 kids each year at the Hindu Mandir of Lake County.`,
-      long: `Each year at the Hindu Mandir of Lake County, I volunteer with the Ramayan youth program - eight weeks a year, four hours a week. I choreograph and teach dances to several children depicting scenes from 
-  the Ramayan, including Sita Swayamvara, Sita Haran, and Kumbhakaran. I also handle backstage work, setup, costumes, props, logistics, and stage management.`,
+      long: `Each year at the Hindu Mandir of Lake County, I volunteer with the Ramayan youth program; it's usually around eight weeks a year, four hours a week. I help to choreograph and teach dances to several children depicting scenes from 
+  the Hindu Epic Ramayan, including Sita Swayamvara, Sita Haran, and Kumbhakaran. I also handle backstage work, setup, costumes, props, logistics, and stage management.`,
       details: [
         `Annually, 8 weeks a year, 4 hours/week.`,
         `Choreographed and taught dances to several children (Sita Swayamvara, Sita Haran, Kumbhakaran).`,
         `Backstage work, setup, snack distribution, costume + prop management, logistics, and stage management.`,
+        `Narraration + logistics for show day`,
       ],
       gallery: ["images/achievements/ramayan-1.jpg", "images/achievements/ramayan-2.jpg"],
     },
@@ -158,12 +158,12 @@
       dates: "Annual, began in Jan 2026",
       image: "images/achievements/uchicago.jpg",
       summary: `Proctor and grade events at UChicago's Division B tournament (20+ schools); 12+ service hours.`,
-      long: `I volunteer each year at the University of Chicago's Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft, scoring teams on times and design 
-  and calculating results. I also helped grade Circuit Lab tests, calculating final scores and standings. I have logged 12+ hours of service.`,
+      long: `I volunteer each year at the University of Chicago's January Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft, scoring teams on times and design 
+  and calculating results. I also helped grade Circuit Lab tests, calculating final scores and standings, logging 12+ hours of service. Coming back to UChicago to be a proctor after having competed there for three years in middle school was an amazing experience.`,
       details: [
         `Volunteer yearly at UChicago's Division B tournament (20+ schools).`,
-        `Event Proctor of Hovercraft - scored teams on times, design, etc., and calculated results.`,
-        `Graded Circuit Lab tests and calculated final scores and standings.`,
+        `Event Proctor of Hovercraft: scored teams on times, design, etc., and calculated results.`,
+        `Graded Circuit Lab tests, helped calculate final scores and standings.`,
         `12+ hours of volunteer work.`,
       ],
       gallery: ["images/achievements/uchicago-1.jpg"],
@@ -176,12 +176,12 @@
       dates: "June 2026-present",
       image: "images/achievements/kitoutreach.jpg",
       summary: `Marketing-committee member for a registered 501(c)(3); run social media and support bake sales and other community events.`,
-      long: `I am a member of the marketing committee for The Kit Outreach, a registered 501(c)(3) nonprofit. I design, edit, and post engaging social-media content on the organization's official Instagram, and I 
+      long: `I am a member of the marketing committee for The Kit Outreach, a registered 501(c)(3) nonprofit. I design, edit, and post engaging social media content on the organization's official Instagram, and I 
   have baked for and attended 4+ bake sales and community events.`,
       details: [
         `Member of the marketing committee for a registered 501(c)(3) nonprofit.`,
         `Attended / baked for / promoted 4+ bake sales and community events.`,
-        `Design, edit, and post social-media content on the official Instagram.`,
+        `Design, edit, and post social media content on the official Instagram.`,
       ],
       gallery: ["images/achievements/kit-1.jpg", "images/achievements/kit-2.jpg"],
     },
@@ -193,7 +193,7 @@
       dates: "Year-round, since 6th grade. Club since 9th grade",
       image: "images/achievements/track.jpg",
       summary: `Train year-round with NFront Athletics - up to 4x a week over the summer. Additionally, JV member of VHHS track team.`,
-      long: `I train year-round with NFront Athletics club track and field - three times a week for three hours in the off-season, ramping up to four times a week for six hours during the summer.`,
+      long: `I train year-round with NFront Athletics club track and field. I usually go three times a week for three hours in the off-season, ramping up to four times a week for six hours during the summer.`,
       details: [
         `Off-season: 3 times a week, 3 hours/week.`,
         `School: 5-6 times a week, 9 hours/week.`,
