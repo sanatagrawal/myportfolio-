@@ -4,12 +4,12 @@
     {
       id: "hindustani-music",
       category: "Music & Arts",
-      title: "Hindustani Classical Music",
+      title: "Hindustani Classical Instrumentalist",
       role: "Tabla player",
       dates: "Sep 2018 - Present",
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
-      long: `I have trained in Hindustani classical vocal music for years and perform regularly across the Chicagoland area - at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
+      long: `I have trained in Hindustani classical instrumental music for years and perform regularly across the Chicagoland area, including at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
   baithaks alongside Kathak dance. Our charity concerts raised funds for Ashavari (Pandit Swapan Chaudhuri's digital tabla library) and for a new temple for the Odisa Association. Additionally, I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus.`,
       details: [
         `Performed at 12+ concerts around Chicagoland, including 2+ charity concerts.`,
