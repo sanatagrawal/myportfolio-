@@ -34,9 +34,9 @@
     if (!thumbPath || !wrap) return;
     const m = thumbPath.match(/^(.*)\.(jpg|jpeg|png)$/i);
     if (!m) return;
-    const base = m[1];          // e.g. "images/achievements/scioly"
-    const ext = "." + m[2];     // e.g. ".jpg"
-    const MAX = 500;            // safety cap (effectively unlimited)
+    const base = m[1];
+    const ext = "." + m[2];
+    const MAX = 500;
     let i = 1, grid = null;
 
     (function tryNext() {
@@ -54,9 +54,9 @@
         fig.append(img);
         grid.append(fig);
         i++;
-        tryNext();            // look for the next number
+        tryNext();
       };
-      img.onerror = () => { /* no more photos — stop quietly */ };
+      img.onerror = () => {};
       img.src = src;
     })();
   }
@@ -66,6 +66,8 @@
   if (achRoot && typeof achievements !== "undefined") {
     const order = ["Music & Arts", "STEM & Academics", "Service & Community", "Athletics"];
     const cats = [];
+    achievements.forEach((a) => { if (!cats.includes(a.category)) cats.push(a.category); });
+    cats.sort((a, b) => {
     achievements.forEach((a) => { if (!cats.includes(a.category)) cats.push(a.category); });
     cats.sort((a, b) => {
       const ia = order.indexOf(a), ib = order.indexOf(b);
@@ -83,13 +85,6 @@
     });
   }
 
-  // ---- Life page: render photos ----
-  const pgrid = document.getElementById("photo-grid");
-  if (pgrid && typeof photos !== "undefined") {
-    photos.forEach((item) => pgrid.append(makePhoto(item.src, item.caption)));
-  }
-
-  // ---- Detail page: render one achievement ----
   // ---- Life page: render photos ----
   const pgrid = document.getElementById("photo-grid");
   if (pgrid && typeof photos !== "undefined") {
