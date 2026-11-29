@@ -153,7 +153,7 @@
     {
       id: "uchicago-scioly",
       category: "Service & Community",
-      title: "UChicago Sci-Oly Volunteer",
+      title: "UChicago Science Olympiad Div. B Volunteer",
       role: "Event Proctor",
       dates: "Annual, began in Jan 2026",
       image: "images/achievements/uchicago.jpg",
