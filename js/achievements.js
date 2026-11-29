@@ -6,7 +6,7 @@
       category: "Music & Arts",
       title: "Hindustani Classical Instrumentalist",
       role: "Tabla player",
-      dates: "Sep 2018 - Present",
+      dates: "Sep 2019 - Present",
       image: "images/achievements/music.jpg",
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
       long: `I have trained in Hindustani classical instrumental music for years and perform regularly across the Chicagoland area, including at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
