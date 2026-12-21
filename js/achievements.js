@@ -301,7 +301,7 @@
         `School: 5-6 times a week, 9 hours/week.`,
         `Summer: 4 times a week, 6 hours/week.`,
       ],
-      story: `Last year I usually did long jump and the JV 4x4, which I honestly hated because it was so painful. I used to get really nervous before a lot of meets.`,
+      story: `Last year I usually did long jump and the JV 4x4, which, despite being kinda painful, was something I came to enjoy and learn to push through.`,
       gallery: ["images/achievements/track-1.jpg"],
     },
   ];
