@@ -1,5 +1,5 @@
 // ===== Effects on the achievements page =====
-// Each .blurb has data-fx="tabla" | "cipher" | "parts". Only those blurbs react.
+// Each .blurb has data-fx="tabla" | "cipher" | "parts" | "rocket". Only those blurbs react.
 (function () {
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -170,11 +170,46 @@
     }
   }
 
+  // ---- MIT Zero Robotics: a small rocket launches off the page ----
+  var ROCKET = '<svg width="28" height="64" viewBox="0 0 28 64">' +
+    '<path class="flame" d="M9 46 Q14 70 19 46 Z" fill="#f6a21e" stroke="#e0561b" stroke-width="1.5" stroke-linejoin="round"/>' +
+    '<path d="M14 2 C21 10 22 22 21 44 L7 44 C6 22 7 10 14 2 Z" fill="#f4f1ea" stroke="#17213b" stroke-width="2" stroke-linejoin="round"/>' +
+    '<path d="M14 2 C17 5 19 8 20 12 L8 12 C9 8 11 5 14 2 Z" fill="#c23b2a" stroke="#17213b" stroke-width="2" stroke-linejoin="round"/>' +
+    '<circle cx="14" cy="22" r="4" fill="#9ed3f0" stroke="#17213b" stroke-width="2"/>' +
+    '<path d="M7 34 L1 46 L7 44 Z M21 34 L27 46 L21 44 Z" fill="#c23b2a" stroke="#17213b" stroke-width="2" stroke-linejoin="round"/>' +
+    '<rect x="9" y="44" width="10" height="4" rx="1" fill="#17213b"/></svg>';
+  function rocket(x, y) {
+    if (reduced) return;
+    var el = spawn(ROCKET, x, y, "fx-rocket");
+    var dist = y + 140;                       // all the way past the top of the window
+    var dur = Math.max(900, Math.min(1500, dist * 1.6));
+    var sway = rand(-14, 14);
+    el.animate([
+      { transform: "translate(-50%, -50%) translate(0, 0) rotate(0deg) scale(.8)", opacity: 1, offset: 0 },
+      { transform: "translate(-50%, -50%) translate(" + sway * .2 + "px, -10px) rotate(0deg) scale(1)", opacity: 1, offset: .12 },
+      { transform: "translate(-50%, -50%) translate(" + sway + "px, " + -dist + "px) rotate(" + sway * .4 + "deg) scale(1.1)", opacity: 1, offset: 1 }
+    ], { duration: dur, easing: "cubic-bezier(.5,0,.9,.6)", fill: "both" })
+      .onfinish = function () { el.remove(); };
+    // little smoke puffs left along the way
+    for (var i = 0; i < 7; i++) {
+      (function (i) {
+        setTimeout(function () {
+          var t = i / 7, puff = spawn('<svg width="14" height="14" viewBox="0 0 14 14"><circle cx="7" cy="7" r="6" fill="#e8e4da" stroke="#b9b4a6" stroke-width="1"/></svg>', x + rand(-6, 6), y - dist * t * t * .9 + 30, "fx-puff");
+          puff.animate([
+            { transform: "translate(-50%, -50%) scale(.5)", opacity: .9 },
+            { transform: "translate(-50%, calc(-50% + 26px)) scale(1.8)", opacity: 0 }
+          ], { duration: 650, easing: "ease-out", fill: "both" }).onfinish = function () { puff.remove(); };
+        }, dur * Math.pow(i / 7, .8) * .75);
+      })(i);
+    }
+  }
+
   function fire(blurb, x, y) {
     var kind = blurb.getAttribute("data-fx");
     var color = getComputedStyle(blurb).getPropertyValue("--accent").trim();
     if (kind === "tabla") tabla(x, y, color);
     else if (kind === "parts") parts(x, y);
+    else if (kind === "rocket") rocket(x, y);
   }
 
   document.addEventListener("click", function (e) {
