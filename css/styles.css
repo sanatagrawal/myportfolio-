@@ -333,3 +333,23 @@ body.video-fill { overflow: hidden; }
 .fx-rocket .flame { transform-origin: 14px 46px; animation: rocket-flame .12s ease-in-out infinite alternate; }
 @keyframes rocket-flame { from { transform: scaleY(.8); } to { transform: scaleY(1.25); } }
 .fx-puff svg { display: block; }
+
+/* Track sprint: a runner on a thin ground line at the bottom of the window */
+.fx-ground { left: 0; right: 0; top: auto; bottom: 0; height: 2px; background: var(--ink); }
+.fx-runner { left: 0; width: 64px; height: 64px; }
+.fx-runner svg { display: block; overflow: visible; }
+/* run cycle: 0.42s per stride, each joint swings on its own; the second leg/arm run half a stride behind */
+.fx-runner svg * { transform-box: view-box; }
+.fx-runner .rn-bob { animation: rn-bob .21s ease-in-out infinite; }
+.fx-runner .rn-thigh { animation: rn-thigh .42s linear infinite; }
+.fx-runner .rn-shin  { animation: rn-shin  .42s linear infinite; }
+.fx-runner .rn-up    { animation: rn-up    .42s linear infinite; }
+.fx-runner .rn-fore  { animation: rn-fore  .42s linear infinite; }
+.fx-runner .rn-legB .rn-thigh, .fx-runner .rn-legB .rn-shin, .fx-runner .rn-armB .rn-up, .fx-runner .rn-armB .rn-fore { animation-delay: -.21s; }
+.fx-runner .rn-speed { animation: rn-speed .18s steps(2) infinite; }
+@keyframes rn-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+@keyframes rn-thigh { 0% { transform: rotate(-42deg); } 25% { transform: rotate(2deg); } 50% { transform: rotate(32deg); } 75% { transform: rotate(-8deg); } 100% { transform: rotate(-42deg); } }
+@keyframes rn-shin  { 0% { transform: rotate(8deg); } 25% { transform: rotate(10deg); } 50% { transform: rotate(40deg); } 75% { transform: rotate(105deg); } 100% { transform: rotate(8deg); } }
+@keyframes rn-up    { 0%, 100% { transform: rotate(45deg); } 50% { transform: rotate(-55deg); } }
+@keyframes rn-fore  { 0%, 100% { transform: rotate(-55deg); } 50% { transform: rotate(-100deg); } }
+@keyframes rn-speed { 0% { opacity: .15; } 50% { opacity: .55; } }
