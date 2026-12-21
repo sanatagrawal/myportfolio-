@@ -40,8 +40,8 @@ img { max-width: 100%; }
   border-bottom: 2px solid var(--ink);
 }
 .brand { display: block; line-height: 0; text-decoration: none; }
-.brand img { height: 46px; width: auto; display: block; transform: rotate(-3deg); transition: transform .2s; }
-.brand:hover img { transform: rotate(0deg) scale(1.04); }
+.brand img { height: 32px; width: auto; display: block; transition: transform .2s; }
+.brand:hover img { transform: scale(1.04); }
 .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 4px 22px; }
 .nav-links a {
   text-decoration: none; color: var(--soft); font-weight: 500; font-size: 15.5px;
@@ -57,7 +57,7 @@ img { max-width: 100%; }
 .section-note { color: var(--soft); max-width: 620px; margin-bottom: 30px; }
 .about-text p + p { margin-top: 14px; }
 .signoff { margin-top: 22px !important; }
-.signoff img { display: block; height: 58px; width: auto; margin-top: 4px; transform: rotate(-3deg); }
+.signoff img { display: block; height: 24px; width: auto; margin-top: 8px; }
 .about-text { font-size: clamp(16.5px, 2.2vw, 19px); color: var(--soft); max-width: 700px; margin-top: 10px; }
 .hero-eyebrow { font-family: var(--mono); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; }
 
@@ -324,3 +324,12 @@ body.video-fill { overflow: hidden; }
   .nav { position: relative; }
   .pfp-wrap { position: absolute; top: 10px; right: var(--gutter); margin: 0; }
 }
+
+/* "click me" notes next to the blurbs that do something */
+.hint-note { display: flex; align-items: flex-end; justify-content: flex-end; gap: 2px; margin: 10px 4px -2px 0; font-family: var(--hand); font-size: 17px; color: var(--accent); transform: rotate(-2deg); pointer-events: none; }
+.hint-note svg { flex: 0 0 auto; margin-bottom: -10px; }
+
+.fx-rocket svg { display: block; filter: drop-shadow(0 2px 3px rgba(0,0,0,.25)); }
+.fx-rocket .flame { transform-origin: 14px 46px; animation: rocket-flame .12s ease-in-out infinite alternate; }
+@keyframes rocket-flame { from { transform: scaleY(.8); } to { transform: scaleY(1.25); } }
+.fx-puff svg { display: block; }

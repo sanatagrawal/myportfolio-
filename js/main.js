@@ -17,6 +17,7 @@ function esc(s) {
 // ----- Achievements page: every entry gets the same layout -----
 // Small icons marking the entries you can click for an effect.
 var FX_ICONS = {
+  rocket: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2c3 3 4 7 3.5 12h-7C8 9 9 5 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 14L5 18l4-1M15.5 14L19 18l-4-1M10 17l2 4 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="9" r="1.6" fill="currentColor"/></svg>',
   tabla: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',
   parts: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
 };
@@ -77,6 +78,9 @@ function clipsHtml(item) {
   });
 })();
 
+// small hand-drawn arrow for the "click me" notes
+var HINT_ARROW = '<svg viewBox="0 0 40 36" width="40" height="36"><path d="M5 6 C 20 3, 32 8, 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M34.9 20.3 L28 26 L24.1 17.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
 function makeEntry(item) {
   var photos = item.photos || [];
   var full = function (p) { return p.replace("images/thumbs/", "images/achievements/"); };
@@ -92,7 +96,7 @@ function makeEntry(item) {
     media = '<div class="cover cover-empty" aria-hidden="true"><span>' + esc(item.title.charAt(0)) + '</span></div>';
   }
 
-  var clickable = item.effect === "tabla" || item.effect === "parts";
+  var clickable = item.effect === "tabla" || item.effect === "parts" || item.effect === "rocket";
   var sec = document.createElement("section");
   sec.className = "entry" + (item.effect ? " entry--" + item.effect : "");
   sec.id = item.id;
@@ -100,6 +104,7 @@ function makeEntry(item) {
     '<div class="entry-text">' +
       '<h3 class="entry-title">' + esc(item.title) + '</h3>' +
       '<p class="meta"><span>' + esc(item.role) + '</span><span class="dates">' + esc(item.dates) + '</span></p>' +
+      (item.hint ? '<div class="hint-note" aria-hidden="true"><span>' + esc(item.hint) + '</span>' + HINT_ARROW + '</div>' : '') +
       '<div class="blurb' + (clickable ? ' is-clickable" data-fx="' + item.effect + '" tabindex="0" role="button" aria-label="' + esc(item.title) + ': click for a sound and animation' : '') + '">' +
         (clickable ? '<span class="fx-icon">' + FX_ICONS[item.effect] + '</span>' : '') +
         '<p>' + (item.long || item.summary || "") + '</p>' +
