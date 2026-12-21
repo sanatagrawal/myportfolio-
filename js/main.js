@@ -1,159 +1,270 @@
-  function makeCard(item) {
-    var a = document.createElement("a");
-    a.className = "card-link";
-    a.href = "detail.html?id=" + item.id;
-    a.innerHTML =
-      '<article class="card">' +
-      '<img class="card-img" src="' + item.image + '" alt="' + item.title + '" onerror="this.removeAttribute(\'src\')" />' +
-      '<div class="card-body">' +
-      '<h3>' + item.title + '</h3>' +
-      '<div class="role">' + item.role + '</div>' +
-      '<span class="dates">' + item.dates + '</span>' +
-      '<p class="card-summary">' + (item.summary || "") + '</p>' +
-      '<span class="view">View &rarr;</span>' +
-      '</div></article>';
-    return a;
+// ===== Shared page logic =====
+
+// Underline the nav link for the page you're on.
+(function () {
+  var page = location.pathname.split("/").pop() || "index.html";
+  if (page === "detail.html") page = "achievements.html";
+  var links = document.querySelectorAll(".nav-links a");
+  for (var i = 0; i < links.length; i++) {
+    if (links[i].getAttribute("href") === page) links[i].setAttribute("aria-current", "page");
   }
+})();
 
-  function loadSequence(prefix, sep, ext, container, headingWrap) {
-    var i = 1;
-    var grid = null;
-    function tryNext() {
-      if (i > 500) return;
-      var src = prefix + sep + i + ext;
-      var img = new Image();
-      img.onload = function () {
-        if (!grid) {
-          if (headingWrap) {
-            headingWrap.innerHTML = '<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid"></div>';
-            grid = headingWrap.querySelector(".photo-grid");
-          } else {
-            grid = container;
-          }
-        }
-        var fig = document.createElement("figure");
-        fig.className = "photo";
-        fig.appendChild(img);
-        grid.appendChild(fig);
-        i = i + 1;
-        tryNext();
-      };
-      img.onerror = function () {};
-      img.src = src;
-    }
-    tryNext();
-  }
+function esc(s) {
+  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
 
-  function autoGallery(thumbPath, wrap) {
-    if (!thumbPath || !wrap) return;
-    var m = thumbPath.match(/^(.*)\.(jpg|jpeg|png)$/i);
-    if (!m) return;
-    loadSequence(m[1], "-", "." + m[2], null, wrap);
-  }
+// ----- Achievements page: every entry gets the same layout -----
+// Small icons marking the entries you can click for an effect.
+var FX_ICONS = {
+  tabla: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',
+  parts: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+};
 
-  var achRoot = document.getElementById("achievement-root");
-  if (achRoot && typeof achievements !== "undefined") {
-    var currentCat = null;
-    var cgrid = null;
-    for (var k = 0; k < achievements.length; k++) {
-      var aItem = achievements[k];
-      if (aItem.category !== currentCat) {
-        currentCat = aItem.category;
-        var sec = document.createElement("section");
-        sec.className = "cat";
-        sec.innerHTML = '<h2 class="section-title cat-title">' + aItem.category + '</h2>';
-        cgrid = document.createElement("div");
-        cgrid.className = "grid";
-        sec.appendChild(cgrid);
-        achRoot.appendChild(sec);
-      }
-      cgrid.appendChild(makeCard(aItem));
-    }
-  }
+// "In progress" photos: a row of taped-down snapshots under the main photos.
+function processHtml(item) {
+  if (!item.process || !item.process.length) return "";
+  var html = "";
+  item.process.forEach(function (p, i) {
+    html += '<figure class="photo snap" style="--tilt:' + (i % 2 ? 2.5 : -2) + 'deg"><img src="' + p + '" alt="' + esc(item.title) + ' in progress" loading="lazy" /></figure>';
+  });
+  return '<div class="process"><p class="process-label">in progress</p><div class="process-row">' + html + '</div></div>';
+}
 
-  var pgrid = document.getElementById("photo-grid");
-  if (pgrid) {
-    loadSequence("images/life/photo", "", ".jpg", pgrid, null);
-  }
-
-  var detailRoot = document.getElementById("detail-root");
-  if (detailRoot && typeof achievements !== "undefined") {
-    var id = new URLSearchParams(location.search).get("id");
-    var found = null;
-    for (var d = 0; d < achievements.length; d++) {
-      if (achievements[d].id === id) { found = achievements[d]; break; }
-    }
-    if (!found) {
-      detailRoot.innerHTML = '<h1 class="page-title">Not found</h1><p class="section-note">That item does not exist. <a href="achievements.html">Back to achievements</a></p>';
-    } else {
-      document.title = found.title + " - Sanat Agrawal";
-      var bulletsHtml = "";
-      if (found.details) {
-        for (var b = 0; b < found.details.length; b++) {
-          bulletsHtml = bulletsHtml + '<li>' + found.details[b] + '</li>';
-        }
-      }
-      var html =
-        '<p class="hero-eyebrow">' + found.category + '</p>' +
-        '<h1 class="page-title">' + found.title + '</h1>' +
-        '<div class="detail-meta"><span class="role">' + found.role + '</span><span class="dates">' + found.dates + '</span></div>';
-      if (found.long) { html = html + '<p class="about-text detail-long">' + found.long + '</p>'; }
-      if (bulletsHtml) { html = html + '<ul class="detail-bullets">' + bulletsHtml + '</ul>'; }
-      html = html + '<div id="gallery-wrap"></div>';
-      detailRoot.innerHTML = html;
-      autoGallery(found.image, document.getElementById("gallery-wrap"));
-    }
-  }
-
-  var lb = document.createElement("div");
-  lb.className = "lightbox";
-  lb.innerHTML =
-    '<span class="lightbox-close">&times;</span>' +
-    '<span class="lightbox-nav lightbox-prev">&#8249;</span>' +
-    '<img class="lightbox-img" src="" alt="" />' +
-    '<span class="lightbox-nav lightbox-next">&#8250;</span>';
-  document.body.appendChild(lb);
-  var lbImg = lb.querySelector(".lightbox-img");
-  var lbList = [];
-  var lbIndex = 0;
-
-  function lbShow(idx) {
-    if (lbList.length === 0) return;
-    if (idx < 0) idx = lbList.length - 1;
-    if (idx >= lbList.length) idx = 0;
-    lbIndex = idx;
-    lbImg.src = lbList[idx].src;
-  }
-
-  function lbClose() {
-    lb.className = "lightbox";
-    lbImg.src = "";
-  }
-
+// Audio clip buttons (item.clips). Files can be added later; missing ones say so instead of failing.
+function clipsHtml(item) {
+  if (!item.clips || !item.clips.length) return "";
+  var b = "";
+  item.clips.forEach(function (c) {
+    // src can be one file or a list; a list plays the next one on each click.
+    var src = Array.isArray(c.src) ? c.src.join("|") : c.src;
+    b += '<button type="button" class="clip" data-src="' + src + '"><span class="clip-icon" aria-hidden="true">▶</span><span class="clip-label">' + esc(c.label) + '</span></button>';
+  });
+  return '<div class="clips">' + b + '</div>';
+}
+(function () {
+  var current = null, currentBtn = null;
+  function reset(btn) { if (btn) { btn.classList.remove("playing"); btn.querySelector(".clip-icon").textContent = "▶"; } }
   document.addEventListener("click", function (e) {
-    var t = e.target;
-    if (!t) return;
-    var cls = t.className || "";
-    if (t.tagName === "IMG" && t.closest && t.closest(".photo")) {
-      var gridEl = t.closest(".photo-grid");
-      if (gridEl) {
-        lbList = Array.prototype.slice.call(gridEl.querySelectorAll(".photo img"));
-      } else {
-        lbList = [t];
-      }
-      lbIndex = lbList.indexOf(t);
-      lbImg.src = t.src;
-      lb.className = "lightbox open";
-      return;
-    }
-    if (cls.indexOf && cls.indexOf("lightbox-prev") !== -1) { lbShow(lbIndex - 1); return; }
-    if (cls.indexOf && cls.indexOf("lightbox-next") !== -1) { lbShow(lbIndex + 1); return; }
-    if (t === lb || (cls.indexOf && cls.indexOf("lightbox-close") !== -1)) { lbClose(); }
+    var btn = e.target.closest && e.target.closest(".clip");
+    if (!btn) return;
+    var list = btn.dataset.src.split("|");
+    var cycling = list.length > 1;
+    if (!cycling && currentBtn === btn && current && !current.paused) { current.pause(); reset(btn); currentBtn = null; return; }
+    if (current) { current.pause(); reset(currentBtn); }
+    var n = Number(btn.dataset.next || 0);
+    btn.dataset.next = (n + 1) % list.length;
+    var audio = new Audio(list[n]);
+    current = audio; currentBtn = btn;
+    audio.addEventListener("ended", function () { reset(btn); });
+    audio.addEventListener("error", function () {
+      reset(btn);
+      if (btn.classList.contains("soon")) return;
+      var label = btn.querySelector(".clip-label"), text = label.textContent;
+      btn.classList.add("soon"); label.textContent = "recording coming soon";
+      setTimeout(function () { label.textContent = text; btn.classList.remove("soon"); }, 1800);
+    });
+    audio.play().then(function () {
+      btn.classList.add("playing"); btn.querySelector(".clip-icon").textContent = "■";
+    }).catch(function () {});
   });
+})();
 
-  document.addEventListener("keydown", function (e) {
-    if (lb.className.indexOf("open") === -1) return;
-    if (e.key === "Escape") { lbClose(); }
-    else if (e.key === "ArrowRight") { lbShow(lbIndex + 1); }
-    else if (e.key === "ArrowLeft") { lbShow(lbIndex - 1); }
+function makeEntry(item) {
+  var photos = item.photos || [];
+  var full = function (p) { return p.replace("images/thumbs/", "images/achievements/"); };
+  var media;
+  if (photos.length) {
+    var strip = "";
+    photos.slice(1, 5).forEach(function (p) {
+      strip += '<figure class="photo"><img src="' + p + '" data-full="' + full(p) + '" alt="' + esc(item.title) + ' photo" loading="lazy" /></figure>';
+    });
+    media = '<figure class="cover"><img src="' + photos[0] + '" data-full="' + full(photos[0]) + '" alt="' + esc(item.title) + '" loading="lazy" /></figure>' +
+      (strip ? '<div class="strip">' + strip + '</div>' : '');
+  } else {
+    media = '<div class="cover cover-empty" aria-hidden="true"><span>' + esc(item.title.charAt(0)) + '</span></div>';
+  }
+
+  var clickable = item.effect === "tabla" || item.effect === "parts";
+  var sec = document.createElement("section");
+  sec.className = "entry" + (item.effect ? " entry--" + item.effect : "");
+  sec.id = item.id;
+  sec.innerHTML =
+    '<div class="entry-text">' +
+      '<h3 class="entry-title">' + esc(item.title) + '</h3>' +
+      '<p class="meta"><span>' + esc(item.role) + '</span><span class="dates">' + esc(item.dates) + '</span></p>' +
+      '<div class="blurb' + (clickable ? ' is-clickable" data-fx="' + item.effect + '" tabindex="0" role="button" aria-label="' + esc(item.title) + ': click for a sound and animation' : '') + '">' +
+        (clickable ? '<span class="fx-icon">' + FX_ICONS[item.effect] + '</span>' : '') +
+        '<p>' + (item.long || item.summary || "") + '</p>' +
+        // a blurb ending in ":" ("Some of my projects include:") gets its list right underneath
+        (/:\s*$/.test(item.long || "") && item.details && item.details.length
+          ? '<ul class="detail-bullets blurb-list">' + item.details.map(function (d) { return '<li>' + d + '</li>'; }).join("") + '</ul>'
+          : '') +
+      '</div>' +
+      clipsHtml(item) +
+      (item.story ? '<div class="story"><h4>The story</h4><p>' + item.story + '</p></div>' : '') +
+      (item.oops ? '<p class="oops">' + item.oops + '</p>' : '') +
+      '<a class="more" href="detail.html?id=' + item.id + '">Full story + all photos →</a>' +
+    '</div>' +
+    '<div class="gallery-set">' + media + processHtml(item) + '</div>';
+  return sec;
+}
+
+var achRoot = document.getElementById("achievement-root");
+if (achRoot && typeof achievements !== "undefined") {
+  var currentCat = null;
+  achievements.forEach(function (item) {
+    if (item.category !== currentCat) {
+      currentCat = item.category;
+      var h = document.createElement("h2");
+      h.className = "section-title cat-title";
+      h.textContent = item.category;
+      achRoot.appendChild(h);
+    }
+    achRoot.appendChild(makeEntry(item));
   });
+}
+
+// ----- Photo galleries (life page + detail pages) -----
+// Loads photo1, photo2, ... in order. Skips over a missing number (e.g. a deleted photo)
+// and only stops after 3 missing in a row.
+// withBase: also try the un-numbered file first (e.g. scioly.jpg before scioly-1.jpg).
+function loadSequence(prefix, sep, ext, container, headingWrap, withBase) {
+  var i = withBase ? 0 : 1;
+  var misses = 0;
+  var grid = null;
+  function tryNext() {
+    if (i > 500 || misses >= 3) return;
+    var src = i === 0 ? prefix + ext : prefix + sep + i + ext;
+    var img = new Image();
+    img.onload = function () {
+      if (!grid) {
+        if (headingWrap) {
+          headingWrap.innerHTML = '<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid"></div>';
+          grid = headingWrap.querySelector(".photo-grid");
+        } else {
+          grid = container;
+        }
+      }
+      var fig = document.createElement("figure");
+      fig.className = "photo";
+      fig.appendChild(img);
+      grid.appendChild(fig);
+      misses = 0;
+      i = i + 1;
+      tryNext();
+    };
+    img.onerror = function () {
+      misses = misses + 1;
+      i = i + 1;
+      tryNext();
+    };
+    img.src = src;
+  }
+  tryNext();
+}
+
+function autoGallery(thumbPath, wrap) {
+  if (!thumbPath || !wrap) return;
+  var m = thumbPath.match(/^(.*)\.(jpg|jpeg|png)$/i);
+  if (!m) return;
+  loadSequence(m[1], "-", "." + m[2], null, wrap, true);
+}
+
+var pgrid = document.getElementById("photo-grid");
+if (pgrid) {
+  loadSequence("images/life/photo", "", ".jpg", pgrid, null);
+}
+
+var detailRoot = document.getElementById("detail-root");
+if (detailRoot && typeof achievements !== "undefined") {
+  var id = new URLSearchParams(location.search).get("id");
+  var found = null;
+  for (var d = 0; d < achievements.length; d++) {
+    if (achievements[d].id === id) { found = achievements[d]; break; }
+  }
+  if (!found) {
+    detailRoot.innerHTML = '<h1 class="page-title">Not found</h1><p class="section-note">That item does not exist. <a href="achievements.html">Back to the list</a></p>';
+  } else {
+    document.title = found.title + " — Sanat Agrawal";
+    var bulletsHtml = "";
+    if (found.details) {
+      for (var b = 0; b < found.details.length; b++) {
+        bulletsHtml = bulletsHtml + '<li>' + found.details[b] + '</li>';
+      }
+    }
+    var html =
+      '<p class="hero-eyebrow">' + found.category + '</p>' +
+      '<h1 class="page-title">' + found.title + '</h1>' +
+      '<div class="detail-meta"><span class="role">' + found.role + '</span><span class="dates">' + found.dates + '</span></div>';
+    if (found.long) { html = html + '<p class="about-text detail-long">' + found.long + '</p>'; }
+    html = html + clipsHtml(found);
+    if (found.story) { html = html + '<div class="story"><h4>The story</h4><p>' + found.story + '</p></div>'; }
+    if (found.oops) { html = html + '<p class="oops">' + found.oops + '</p>'; }
+    if (found.more && found.more.length) {
+      html = html + '<div class="about-text detail-more">' + found.more.map(function (m) { return '<p>' + m + '</p>'; }).join("") + '</div>';
+    }
+    if (bulletsHtml) { html = html + '<ul class="detail-bullets">' + bulletsHtml + '</ul>'; }
+    if (found.process && found.process.length) { html = html + '<div class="gallery-set">' + processHtml(found) + '</div>'; }
+    html = html + '<div id="gallery-wrap"></div>';
+    detailRoot.innerHTML = html;
+    autoGallery(found.image, document.getElementById("gallery-wrap"));
+  }
+}
+
+// ----- Lightbox -----
+var lb = document.createElement("div");
+lb.className = "lightbox";
+lb.innerHTML =
+  '<span class="lightbox-close">&times;</span>' +
+  '<span class="lightbox-nav lightbox-prev">&#8249;</span>' +
+  '<img class="lightbox-img" src="" alt="" />' +
+  '<span class="lightbox-nav lightbox-next">&#8250;</span>';
+document.body.appendChild(lb);
+var lbImg = lb.querySelector(".lightbox-img");
+var lbList = [];
+var lbIndex = 0;
+
+function fullSrc(img) { return img.getAttribute("data-full") || img.src; }
+
+function lbShow(idx) {
+  if (lbList.length === 0) return;
+  if (idx < 0) idx = lbList.length - 1;
+  if (idx >= lbList.length) idx = 0;
+  lbIndex = idx;
+  lbImg.src = fullSrc(lbList[idx]);
+}
+
+// Used by the home-page collage too.
+function openLightbox(list, idx) {
+  lbList = list;
+  lbShow(idx);
+  lb.className = "lightbox open";
+}
+
+function lbClose() {
+  lb.className = "lightbox";
+  lbImg.src = "";
+}
+
+document.addEventListener("click", function (e) {
+  var t = e.target;
+  if (!t) return;
+  var cls = typeof t.className === "string" ? t.className : "";
+  if (t.tagName === "IMG" && t.closest && t.closest(".photo, .cover")) {
+    var set = t.closest(".photo-grid, .gallery-set");
+    var list = set ? Array.prototype.slice.call(set.querySelectorAll(".photo img, .cover img")) : [t];
+    openLightbox(list, list.indexOf(t));
+    return;
+  }
+  if (cls.indexOf("lightbox-prev") !== -1) { lbShow(lbIndex - 1); return; }
+  if (cls.indexOf("lightbox-next") !== -1) { lbShow(lbIndex + 1); return; }
+  if (t === lb || cls.indexOf("lightbox-close") !== -1) { lbClose(); }
+});
+
+document.addEventListener("keydown", function (e) {
+  if (lb.className.indexOf("open") === -1) return;
+  if (e.key === "Escape") { lbClose(); }
+  else if (e.key === "ArrowRight") { lbShow(lbIndex + 1); }
+  else if (e.key === "ArrowLeft") { lbShow(lbIndex - 1); }
+});
