@@ -22,6 +22,13 @@ var FX_ICONS = {
 };
 
 // "In progress" photos: a row of taped-down snapshots under the main photos.
+function videoHtml(item) {
+  if (!item.video) return "";
+  return '<figure class="photo video-card"><video controls controlsList="nofullscreen" playsinline preload="metadata" src="' + item.video.src + '"' +
+    (item.video.poster ? ' poster="' + item.video.poster + '"' : '') + '></video><button type="button" class="video-fs" aria-label="Full screen" title="Full screen">⛶</button>' +
+    (item.video.caption ? '<figcaption>' + esc(item.video.caption) + '</figcaption>' : '') + '</figure>';
+}
+
 function processHtml(item) {
   if (!item.process || !item.process.length) return "";
   var html = "";
@@ -76,7 +83,7 @@ function makeEntry(item) {
   var media;
   if (photos.length) {
     var strip = "";
-    photos.slice(1, 5).forEach(function (p) {
+    photos.slice(1, item.stripMax || 5).forEach(function (p) {
       strip += '<figure class="photo"><img src="' + p + '" data-full="' + full(p) + '" alt="' + esc(item.title) + ' photo" loading="lazy" /></figure>';
     });
     media = '<figure class="cover"><img src="' + photos[0] + '" data-full="' + full(photos[0]) + '" alt="' + esc(item.title) + '" loading="lazy" /></figure>' +
@@ -129,12 +136,12 @@ if (achRoot && typeof achievements !== "undefined") {
 // Loads photo1, photo2, ... in order. Skips over a missing number (e.g. a deleted photo)
 // and only stops after 3 missing in a row.
 // withBase: also try the un-numbered file first (e.g. scioly.jpg before scioly-1.jpg).
-function loadSequence(prefix, sep, ext, container, headingWrap, withBase) {
+function loadSequence(prefix, sep, ext, container, headingWrap, withBase, onDone) {
   var i = withBase ? 0 : 1;
   var misses = 0;
   var grid = null;
   function tryNext() {
-    if (i > 500 || misses >= 3) return;
+    if (i > 500 || misses >= 3) { if (onDone) onDone(grid); return; }
     var src = i === 0 ? prefix + ext : prefix + sep + i + ext;
     var img = new Image();
     img.onload = function () {
@@ -164,11 +171,19 @@ function loadSequence(prefix, sep, ext, container, headingWrap, withBase) {
   tryNext();
 }
 
-function autoGallery(thumbPath, wrap) {
+function autoGallery(thumbPath, wrap, item) {
   if (!thumbPath || !wrap) return;
   var m = thumbPath.match(/^(.*)\.(jpg|jpeg|png)$/i);
   if (!m) return;
-  loadSequence(m[1], "-", "." + m[2], null, wrap, true);
+  // once the photos are in, drop the item's video (if any) in as the last tile of the gallery
+  loadSequence(m[1], "-", "." + m[2], null, wrap, true, function (grid) {
+    if (!item || !item.video) return;
+    if (!grid) {
+      wrap.innerHTML = '<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid"></div>';
+      grid = wrap.querySelector(".photo-grid");
+    }
+    grid.insertAdjacentHTML("beforeend", videoHtml(item));
+  });
 }
 
 var pgrid = document.getElementById("photo-grid");
@@ -208,7 +223,7 @@ if (detailRoot && typeof achievements !== "undefined") {
     if (found.process && found.process.length) { html = html + '<div class="gallery-set">' + processHtml(found) + '</div>'; }
     html = html + '<div id="gallery-wrap"></div>';
     detailRoot.innerHTML = html;
-    autoGallery(found.image, document.getElementById("gallery-wrap"));
+    autoGallery(found.image, document.getElementById("gallery-wrap"), found);
   }
 }
 
@@ -268,3 +283,68 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "ArrowRight") { lbShow(lbIndex + 1); }
   else if (e.key === "ArrowLeft") { lbShow(lbIndex - 1); }
 });
+
+// Full-screen button for video cards (the built-in one is hidden so this always works).
+// Uses real full screen when the browser allows it, otherwise fills the window.
+(function () {
+  function closeFill() {
+    var c = document.querySelector(".video-card.is-fill");
+    if (c) { c.classList.remove("is-fill"); document.body.classList.remove("video-fill"); }
+  }
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeFill(); });
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".video-fs");
+    if (!b) return;
+    var card = b.parentNode, v = card.querySelector("video");
+    if (card.classList.contains("is-fill")) { closeFill(); return; }
+    function fill() { card.classList.add("is-fill"); document.body.classList.add("video-fill"); }
+    var go = v.requestFullscreen || v.webkitRequestFullscreen;
+    if (go) {
+      var r; try { r = go.call(v); } catch (err) { fill(); return; }
+      if (r && r.catch) r.catch(fill);
+      // some embedded browsers accept the request but never enter full screen
+      setTimeout(function () { if (!document.fullscreenElement && !document.webkitFullscreenElement) fill(); }, 350);
+    } else if (v.webkitEnterFullscreen) { v.webkitEnterFullscreen(); }
+    else fill();
+  });
+})();
+
+// ===== Little profile bubble in the nav: click for a joke =====
+(function () {
+  var nav = document.querySelector(".nav");
+  if (!nav) return;
+  var JOKES = [
+    "Why was the JavaScript developer sad? He didn't know how to Node his feelings.",
+    "Track is just paying money to voluntarily experience cardiovascular distress in public.",
+    "My code works perfectly. Unfortunately, I have no idea why, so I'm afraid to touch it.",
+    "Why don't Science Olympiad students trust atoms? Because they make up everything, including our test scores.",
+    "Math Team is just a group of people who think getting a 6-minute problem down to 5 minutes is a personality trait.",
+    "My miniature house has better interior design than my actual room. The tiny residents are living better than me.",
+    "My miniature residents have a fully furnished house. I have a pile of laundry.",
+    "The hardest part of tabla is explaining to people that you're not just hitting two drums.",
+    "Nothing builds character like constructing something for three months and watching it fail during impound.",
+    "BPA is where we learn professional communication by sending each other messages that say \"are you done yet.\"",
+    "My favorite part of track is the part where practice ends.",
+    "Why do we press harder on the remote when the batteries are dying? Are we trying to intimidate it?"
+  ];
+  var last = -1;
+  var wrap = document.createElement("div");
+  wrap.className = "pfp-wrap";
+  wrap.innerHTML = '<button type="button" class="pfp" aria-label="Tell me a joke" aria-expanded="false"><img src="images/pfp.jpg" alt="Sanat" /></button>' +
+    '<div class="pfp-bubble" role="status" aria-live="polite" hidden></div>';
+  nav.appendChild(wrap);
+  var btn = wrap.querySelector(".pfp"), bubble = wrap.querySelector(".pfp-bubble"), timer = null;
+  function hide() { bubble.hidden = true; btn.setAttribute("aria-expanded", "false"); clearTimeout(timer); }
+  btn.addEventListener("click", function (e) {
+    e.stopPropagation();
+    var n; do { n = Math.floor(Math.random() * JOKES.length); } while (n === last && JOKES.length > 1);
+    last = n;
+    bubble.textContent = JOKES[n];
+    bubble.hidden = false;
+    btn.setAttribute("aria-expanded", "true");
+    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+    clearTimeout(timer); timer = setTimeout(hide, 7000);
+  });
+  document.addEventListener("click", function (e) { if (!wrap.contains(e.target)) hide(); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") hide(); });
+})();

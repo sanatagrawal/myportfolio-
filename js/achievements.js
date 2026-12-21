@@ -35,7 +35,7 @@
         `A lot of household objects have turned out to be the perfect part for something. Clear bottle caps and beads make great lamp shades and lamp bodies. An old bedsheet was perfect for upholstering mini cushions. Q-tips twist into curved sink faucets without snapping. And my favorite: half of a Kinder Joy egg, painted white, became an ornate bathtub.`,
         `Plenty of stuff has had to be rebuilt, too. On one house I ripped out all the flooring, furniture, and even the kitchen and stairs on the main level to do a complete renovation.`,
       ],
-      process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg"],
+      process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg"],
       gallery: ["images/achievements/miniatures-1.jpg", "images/achievements/miniatures-2.jpg", "images/achievements/miniatures-3.jpg"],
     },
     {
@@ -60,6 +60,7 @@
         `The hardest technical problem was getting the UI and the AI model to work together without restricting each other. Getting everything to cooperate was hard.`,
       ],
       gallery: ["images/achievements/teachme-1.jpg", "images/achievements/teachme-2.jpg"],
+      video: { src: "videos/teachme-demo.mp4", poster: "videos/teachme-demo-poster.jpg" },
     },
     {
       id: "hindustani-music",
@@ -69,7 +70,9 @@
       dates: "Sep 2019 – Present",
       image: "images/achievements/music.jpg",
       effect: "tabla",
-      photos: ["images/thumbs/music.jpg", "images/thumbs/music-5.jpg", "images/thumbs/music-1.jpg", "images/thumbs/music-6.jpg", "images/thumbs/music-4.jpg"],
+      photos: ["images/thumbs/music.jpg", "images/thumbs/music-5.jpg", "images/thumbs/music-1.jpg", "images/thumbs/music-6.jpg", "images/thumbs/music-4.jpg", "images/thumbs/music-7.jpg", "images/thumbs/music-8.jpg"],
+      stripMax: 8,
+      video: { src: "videos/tabla-session.mp4", poster: "videos/tabla-session-poster.jpg" },
       summary: `12+ concerts across Chicagoland; 1st-4th year Prayag Sangeet Samiti diplomas, all with distinction.`,
       long: `I have trained in Hindustani classical instrumental music for years and perform regularly across the Chicagoland area, including at charity concerts, Guru Poornima and holiday events, temple bhajan sessions, and 
   baithaks alongside Kathak dance. Our charity concerts raised funds for Ashavari (Pandit Swapan Chaudhuri's digital tabla library) and for a new temple for the Odisa Association. Additionally, I hold 1st through 4th year diplomas from the Prayag Sangeet Samiti syllabus.`,
@@ -199,7 +202,8 @@
       role: "Mentor & Team Member",
       dates: "Jun – Aug 2026",
       image: "images/achievements/zerorobotics.jpg",
-      photos: ["images/thumbs/zerorobotics.jpg", "images/thumbs/zerorobotics-1.jpg", "images/thumbs/zerorobotics-2.jpg", "images/thumbs/zerorobotics-3.jpg"],
+      photos: ["images/thumbs/zerorobotics.jpg", "images/thumbs/zerorobotics-1.jpg", "images/thumbs/zerorobotics-2.jpg", "images/thumbs/zerorobotics-3.jpg", "images/thumbs/zerorobotics-4.jpg", "images/thumbs/zerorobotics-5.jpg", "images/thumbs/zerorobotics-6.jpg"],
+      stripMax: 8,
       summary: `Helped launch a VH chapter, taught 15 kids to code, and won Best Video nationally.`,
       long: `I was a part of a team that led the creation of an MIT Zero Robotics chapter in Vernon Hills. I helped teach 15 children block-coding basics and coding exploration in a local library along with ASTROBEE gameplay rules and strategy, plus a brief 
   introduction to C++. Our team won Best Video at the national MIT Zero Robotics competition.`,
@@ -242,21 +246,20 @@
     {
       id: "uchicago-scioly",
       category: "Things I help run",
-      title: "UChicago Science Olympiad Div. B Volunteer",
+      title: "Science Olympiad Div. B Volunteer",
       role: "Event Proctor",
       dates: "Jan 2026 – Present (yearly)",
       image: "images/achievements/uchicago.jpg",
       photos: ["images/thumbs/uchicago.jpg", "images/thumbs/uchicago-1.jpg", "images/thumbs/uchicago-2.jpg"],
       summary: `Proctor and grade events at UChicago's Division B tournament (20+ schools); 12+ service hours.`,
-      long: `I volunteer each year at the University of Chicago's January Division B Science Olympiad tournament, which hosts 20+ schools. I serve as the event proctor for Hovercraft, scoring teams on times and design 
-  and calculating results. I also helped grade Circuit Lab tests, calculating final scores and standings, logging 12+ hours of service. Coming back to UChicago to be a proctor after having competed there for three years in middle school was an amazing experience.`,
+      long: `I volunteer each year at Division B Science Olympiad tournaments, which often host 20+ schools. Last year, I volunteered at UChicago's tournament, where I served as the event proctor for Hovercraft, scoring teams on times and design and calculating results. I also helped grade Circuit Lab tests, calculating final scores and standings, logging 12+ hours of service. Coming back to UChicago to be a proctor after having competed there for three years in middle school was an amazing experience.`,
       details: [
         `Volunteer yearly at UChicago's Division B tournament (20+ schools).`,
         `Event Proctor of Hovercraft: scored teams on times, design, etc., and calculated results.`,
         `Graded Circuit Lab tests, helped calculate final scores and standings.`,
         `12+ hours of volunteer work.`,
       ],
-      story: `I really enjoyed proctoring. It let me see the other side of a Science Olympiad tournament that I’d never seen before. After competing in Roller Coaster and Mission Possible in that very gym, it was really fun to be back as a proctor.`,
+      story: `I really enjoyed proctoring. At Uchicago, it let me see the other side of a Science Olympiad tournament that I’d never seen before. After competing in Roller Coaster and Mission Possible in that very gym, it was really fun to be back as a proctor.`,
       gallery: ["images/achievements/uchicago-1.jpg"],
     },
     {
@@ -266,7 +269,7 @@
       role: "Marketing Committee",
       dates: "Jun 2026 – Present",
       image: "images/achievements/kitoutreach.jpg",
-      photos: ["images/thumbs/kitoutreach.jpg"],
+      photos: ["images/thumbs/kitoutreach.jpg", "images/thumbs/kitoutreach-1.jpg", "images/thumbs/kitoutreach-2.jpg"],
       summary: `Marketing-committee member for a registered 501(c)(3); run social media and support bake sales and other community events.`,
       long: `I am a member of the marketing committee for The Kit Outreach, a registered 501(c)(3) nonprofit. I design, edit, and post engaging social media content on the organization's official Instagram, and I 
   have baked for and attended 4+ bake sales and community events.`,
