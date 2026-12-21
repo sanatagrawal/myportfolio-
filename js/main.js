@@ -337,12 +337,17 @@ document.addEventListener("keydown", function (e) {
   var wrap = document.createElement("div");
   wrap.className = "pfp-wrap";
   wrap.innerHTML = '<button type="button" class="pfp" aria-label="Tell me a joke" aria-expanded="false"><img src="images/pfp.jpg" alt="Sanat" /></button>' +
-    '<div class="pfp-bubble" role="status" aria-live="polite" hidden></div>';
+    '<div class="pfp-bubble" role="status" aria-live="polite" hidden></div>' +
+    '<div class="pfp-hint" aria-hidden="true"><svg viewBox="0 0 30 38" width="30" height="38"><path d="M11 36 C 3 25, 16 22, 16 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M11.2 13.4 L16 4.5 L20.8 13.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>wanna laugh?</span></div>';
   nav.appendChild(wrap);
+  // the little "wanna laugh?" note goes away for the rest of the visit once the face has been clicked
+  var hint = wrap.querySelector(".pfp-hint");
+  try { if (sessionStorage.getItem("pfpHint")) hint.hidden = true; } catch (e) {}
   var btn = wrap.querySelector(".pfp"), bubble = wrap.querySelector(".pfp-bubble"), timer = null;
   function hide() { bubble.hidden = true; btn.setAttribute("aria-expanded", "false"); clearTimeout(timer); }
   btn.addEventListener("click", function (e) {
     e.stopPropagation();
+    hint.hidden = true; try { sessionStorage.setItem("pfpHint", "1"); } catch (err) {}
     var n; do { n = Math.floor(Math.random() * JOKES.length); } while (n === last && JOKES.length > 1);
     last = n;
     bubble.textContent = JOKES[n];
