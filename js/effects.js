@@ -1,5 +1,5 @@
 // ===== Effects on the achievements page =====
-// Each .blurb has data-fx="tabla" | "cipher" | "parts" | "rocket". Only those blurbs react.
+// Each .blurb has data-fx="tabla" | "cipher" | "parts" | "rocket" | "sprint". Only those blurbs react.
 (function () {
   var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   function rand(a, b) { return a + Math.random() * (b - a); }
@@ -204,12 +204,87 @@
     }
   }
 
+  // ---- Track: a little runner sprints across the screen while the "huss huss huss" clip plays, fading out as he leaves ----
+  var HUSS_SRC = "sounds/track/huss.mp3";
+  function limbs(a) { return '<g class="' + a + '" stroke="#17213b" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" fill="none">'; }
+  // Jointed stick figure: thighs, shins, upper arms and forearms each rotate at their own joint (see .rn-* in the CSS).
+  var INKC = '#17213b';
+  function limb(cls, x, y, len1, len2, cls2) {
+    return '<g class="' + cls + '" style="transform-origin:' + x + 'px ' + y + 'px">' +
+      '<line x1="' + x + '" y1="' + y + '" x2="' + x + '" y2="' + (y + len1) + '"/>' +
+      '<g class="' + cls2 + '" style="transform-origin:' + x + 'px ' + (y + len1) + 'px">' +
+        '<line x1="' + x + '" y1="' + (y + len1) + '" x2="' + x + '" y2="' + (y + len1 + len2) + '"/></g></g>';
+  }
+  var RUNNER = '<svg width="64" height="64" viewBox="0 0 64 64" fill="none" stroke="' + INKC + '" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">' +
+    '<g class="rn-speed" stroke-width="2"><path d="M-6 28h12M-12 38h14M-4 48h10"/></g>' +
+    '<g class="rn-bob">' +
+      // back leg + back arm (drawn first so they sit behind the body)
+      '<g class="rn-leg rn-legB">' + limb("rn-thigh", 30, 36, 13, 13, "rn-shin") + '</g>' +
+      '<g transform="rotate(14 30 36)">' +
+        '<g class="rn-arm rn-armB">' + limb("rn-up", 31, 21, 9, 9, "rn-fore") + '</g>' +
+        '<line x1="31" y1="17" x2="30" y2="36"/>' +
+        '<circle cx="34" cy="9" r="6.2" fill="#f4f0e6" stroke-width="3.2"/>' +
+        '<path d="M28.5 7.5 h11" stroke="#c23b2a" stroke-width="2.8"/>' +
+        '<g class="rn-arm rn-armA">' + limb("rn-up", 31, 21, 9, 9, "rn-fore") + '</g>' +
+      '</g>' +
+      '<g class="rn-leg rn-legA">' + limb("rn-thigh", 30, 36, 13, 13, "rn-shin") + '</g>' +
+    '</g></svg>';
+  var running = false;
+  function sprint() {
+    if (running) return;
+    var dur = 3.6, au = null, fadeT = null;
+    try {
+      au = new Audio(HUSS_SRC); au.volume = 1; au.play().catch(function () {});
+    } catch (e) {}
+    // fade the sound out over the last 0.7s of the run, then stop it
+    function fadeOut() {
+      if (!au) return;
+      var t0 = performance.now(), v0 = au.volume;
+      fadeT = setInterval(function () {
+        var k = Math.min(1, (performance.now() - t0) / 700);
+        au.volume = v0 * (1 - k);
+        if (k >= 1) { clearInterval(fadeT); au.pause(); }
+      }, 30);
+    }
+    var fadeStart = setTimeout(fadeOut, (dur - 0.7) * 1000);
+    if (reduced) { setTimeout(function () { if (au) au.pause(); }, dur * 1000); return; }
+    running = true;
+    // Run along the footer's black line when it's on screen; otherwise along a thin line at the bottom of the window.
+    var foot = document.querySelector(".footer-mini");
+    var onFoot = false, line = null, groundY = window.innerHeight;
+    function ground() {
+      var fr = foot && foot.getBoundingClientRect();
+      onFoot = !!fr && fr.top > 80 && fr.top < window.innerHeight - 10;
+      groundY = onFoot ? fr.top : window.innerHeight - 2;
+      man.style.top = (groundY - 62) + "px"; man.style.bottom = "auto";
+      if (line) line.style.display = onFoot ? "none" : "block";
+    }
+    line = document.createElement("div"); line.className = "fx fx-ground";
+    document.body.appendChild(line);
+    line.animate([{ opacity: 0 }, { opacity: 1, offset: .08 }, { opacity: 1, offset: .92 }, { opacity: 0 }], { duration: dur * 1000, fill: "both" });
+    var man = document.createElement("div"); man.className = "fx fx-runner"; man.innerHTML = RUNNER;
+    document.body.appendChild(man);
+    ground();
+    window.addEventListener("scroll", ground, { passive: true });
+    var w = window.innerWidth;
+    var dust = setInterval(function () {
+      var rc = man.getBoundingClientRect();
+      var d = spawn('<svg width="12" height="12" viewBox="0 0 12 12"><circle cx="6" cy="6" r="5" fill="#e8e4da" stroke="#b9b4a6" stroke-width="1"/></svg>', rc.left + 14, groundY - 6, "fx-dust");
+      d.animate([{ transform: "translate(-50%,-50%) scale(.4)", opacity: .9 }, { transform: "translate(-120%,-90%) scale(1.5)", opacity: 0 }], { duration: 450, easing: "ease-out", fill: "both" }).onfinish = function () { d.remove(); };
+    }, 90);
+    man.animate([
+      { transform: "translateX(-90px)", easing: "cubic-bezier(.25,0,.55,1)" },
+      { transform: "translateX(" + (w + 90) + "px)" }
+    ], { duration: dur * 1000, fill: "both" }).onfinish = function () { clearInterval(dust); window.removeEventListener("scroll", ground); man.remove(); line.remove(); running = false; };
+  }
+
   function fire(blurb, x, y) {
     var kind = blurb.getAttribute("data-fx");
     var color = getComputedStyle(blurb).getPropertyValue("--accent").trim();
     if (kind === "tabla") tabla(x, y, color);
     else if (kind === "parts") parts(x, y);
     else if (kind === "rocket") rocket(x, y);
+    else if (kind === "sprint") sprint();
   }
 
   document.addEventListener("click", function (e) {

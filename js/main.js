@@ -17,6 +17,7 @@ function esc(s) {
 // ----- Achievements page: every entry gets the same layout -----
 // Small icons marking the entries you can click for an effect.
 var FX_ICONS = {
+  sprint: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="15" cy="4.5" r="2.2" fill="currentColor"/><path d="M13 8l-3 5 3 2 1 5M10 13l-4 1M13 8l4 3 3-1M10.5 13.5L8 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
   rocket: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 2c3 3 4 7 3.5 12h-7C8 9 9 5 12 2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.5 14L5 18l4-1M15.5 14L19 18l-4-1M10 17l2 4 2-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><circle cx="12" cy="9" r="1.6" fill="currentColor"/></svg>',
   tabla: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>',
   parts: '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
@@ -96,7 +97,7 @@ function makeEntry(item) {
     media = '<div class="cover cover-empty" aria-hidden="true"><span>' + esc(item.title.charAt(0)) + '</span></div>';
   }
 
-  var clickable = item.effect === "tabla" || item.effect === "parts" || item.effect === "rocket";
+  var clickable = item.effect === "tabla" || item.effect === "parts" || item.effect === "rocket" || item.effect === "sprint";
   var sec = document.createElement("section");
   sec.className = "entry" + (item.effect ? " entry--" + item.effect : "");
   sec.id = item.id;

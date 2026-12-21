@@ -290,6 +290,8 @@
       title: "Club + School Track & Field",
       role: "Athlete",
       dates: "Since 6th grade (club since 9th)",
+      effect: "sprint",
+      hint: "click here!",
       image: "images/achievements/track.jpg",
       photos: ["images/thumbs/track-4.jpg", "images/thumbs/track.jpg", "images/thumbs/track-2.jpg", "images/thumbs/track-3.jpg"],
       summary: `Train year-round with NFront Athletics - up to 4x a week over the summer. Additionally, JV member of VHHS track team.`,
