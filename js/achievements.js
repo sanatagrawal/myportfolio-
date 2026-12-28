@@ -7,6 +7,7 @@
 //   oops:    `What went wrong / what took 5 tries.`      -> shown as a handwritten note
 //   more:    [`Extra paragraph`, ...]                    -> only on the "Full story" page
 //   process: ["images/process/camper-1.jpg", ...]       -> an "in progress" photo strip
+//            a video goes in the same list as { video: "videos/clip.mp4", poster: "videos/clip-poster.jpg" }
 //   clips:   [{ label: "teentaal theka", src: "sounds/tabla/teentaal-theka.mp3" }, ...]
 //            src can also be a list of files: each click plays the next one.
 //            -> play buttons under the text. Until the audio file exists, the button says "recording coming soon".
@@ -36,7 +37,7 @@
         `A lot of household objects have turned out to be the perfect part for something. Clear bottle caps and beads make great lamp shades and lamp bodies. An old bedsheet was perfect for upholstering mini cushions. Q-tips twist into curved sink faucets without snapping. And my favorite: half of a Kinder Joy egg, painted white, became an ornate bathtub.`,
         `Plenty of stuff has had to be rebuilt, too. On one house I ripped out all the flooring, furniture, and even the kitchen and stairs on the main level to do a complete renovation.`,
       ],
-      process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg"],
+      process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg", { video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
       gallery: ["images/achievements/miniatures-1.jpg", "images/achievements/miniatures-2.jpg", "images/achievements/miniatures-3.jpg"],
     },
     {
@@ -162,7 +163,7 @@
         `McHenry Regional: several medals.`,
       ],
       story: `At Palatine 2026, I was almost done solving an aristocrat that would’ve given us a few hundred extra points. I was literally four letters away from finishing when they called time. Kind of a bruh moment. Something similar happened at Neuqua Valley 2026 too.`,
-      oops: `Last year our hovercraft was super janky and barely even moved. This year we redesigned it and actually tested it.`,
+      oops: `Last year our hovercraft was super janky and barely even moved, since it was a new event and we were completely inexperienced. After a whole bunch of experimentation and learning, (mainly from several failures) we came up with a drastically better design for this year. That combined with hours of testing and analysis has really upped our performance.`,
       more: [
         `One of our biggest issues during hovercraft data collection is that the track isn’t always level. We constantly have to get down, measure, and realign it with thin pieces of wood and levels, because even slight hills can really skew our data.`,
         `In Codebusters, my favorite cipher types are aristocrats and patristocrats, and those are the ones I focus on at competitions.`,
