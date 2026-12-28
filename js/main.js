@@ -35,6 +35,11 @@ function processHtml(item) {
   if (!item.process || !item.process.length) return "";
   var html = "";
   item.process.forEach(function (p, i) {
+    var tilt = ' style="--tilt:' + (i % 2 ? 2.5 : -2) + 'deg"';
+    if (p.video) {
+      html += '<button type="button" class="snap snap-video"' + tilt + ' data-video="' + p.video + '" aria-label="Play a video of ' + esc(item.title) + ' in progress"><img src="' + p.poster + '" alt="" loading="lazy" /></button>';
+      return;
+    }
     html += '<figure class="photo snap" style="--tilt:' + (i % 2 ? 2.5 : -2) + 'deg"><img src="' + p + '" alt="' + esc(item.title) + ' in progress" loading="lazy" /></figure>';
   });
   return '<div class="process"><p class="process-label">in progress</p><div class="process-row">' + html + '</div></div>';
@@ -142,8 +147,8 @@ if (achRoot && typeof achievements !== "undefined") {
 // Loads photo1, photo2, ... in order. Skips over a missing number (e.g. a deleted photo)
 // and only stops after 3 missing in a row.
 // withBase: also try the un-numbered file first (e.g. scioly.jpg before scioly-1.jpg).
-function loadSequence(prefix, sep, ext, container, headingWrap, withBase, onDone) {
-  var i = withBase ? 0 : 1;
+function loadSequence(prefix, sep, ext, container, headingWrap, withBase, onDone, startAt) {
+  var i = startAt || (withBase ? 0 : 1);
   var misses = 0;
   var grid = null;
   function tryNext() {
@@ -194,7 +199,19 @@ function autoGallery(thumbPath, wrap, item) {
 
 var pgrid = document.getElementById("photo-grid");
 if (pgrid) {
-  loadSequence("images/life/photo", "", ".jpg", pgrid, null);
+  // photos in the order set in js/photos.js, then any newer ones that aren't listed yet
+  var order = typeof lifeOrder !== "undefined" ? lifeOrder : [];
+  order.forEach(function (n) {
+    var fig = document.createElement("figure");
+    fig.className = "photo";
+    var img = new Image();
+    img.loading = "lazy";
+    img.onerror = function () { fig.remove(); }; // skip deleted photos
+    fig.appendChild(img);
+    pgrid.appendChild(fig);
+    img.src = "images/life/photo" + n + ".jpg";
+  });
+  loadSequence("images/life/photo", "", ".jpg", pgrid, null, false, null, Math.max.apply(null, [0].concat(order)) + 1);
 }
 
 var detailRoot = document.getElementById("detail-root");
@@ -289,6 +306,30 @@ document.addEventListener("keydown", function (e) {
   else if (e.key === "ArrowRight") { lbShow(lbIndex + 1); }
   else if (e.key === "ArrowLeft") { lbShow(lbIndex - 1); }
 });
+
+// Videos in the "in progress" strip: click the snapshot to play it large; click outside or press Esc to close.
+(function () {
+  var box = null, opener = null;
+  function close() {
+    if (!box) return;
+    box.querySelector("video").pause();
+    box.remove(); box = null;
+    if (opener) opener.focus();
+  }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".snap-video");
+    if (b) {
+      close();
+      opener = b;
+      box = document.createElement("div");
+      box.className = "video-pop";
+      box.innerHTML = '<video controls autoplay playsinline src="' + b.dataset.video + '"></video><button type="button" class="video-pop-close" aria-label="Close video">×</button>';
+      document.body.appendChild(box);
+      box.querySelector("button").focus();
+    } else if (box && (e.target === box || e.target.closest(".video-pop-close"))) close();
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+})();
 
 // Full-screen button for video cards (the built-in one is hidden so this always works).
 // Uses real full screen when the browser allows it, otherwise fills the window.
