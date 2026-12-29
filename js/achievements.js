@@ -110,9 +110,9 @@
           "sounds/tabla/bols/bol-12.mp3",
           "sounds/tabla/bols/bol-13.mp3",
         ] },
-        { label: "teentaal theka", src: "sounds/tabla/teentaal-theka.mp3" },
-        { label: "pancham sawari theka", src: "sounds/tabla/pancham-sawari-theka.mp3" },
-        { label: "a short paran", src: "sounds/tabla/short-paran.mp3" },
+        { label: "teentaal theka", src: "sounds/tabla/teentaal-theka.mp3?v=2" },
+        { label: "pancham sawari theka", src: "sounds/tabla/pancham-sawari-theka.mp3?v=2" },
+        { label: "a short paran", src: "sounds/tabla/short-paran.mp3?v=2" },
       ],
     },
     {
