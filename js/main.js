@@ -31,18 +31,30 @@ function videoHtml(item) {
     (item.video.caption ? '<figcaption>' + esc(item.video.caption) + '</figcaption>' : '') + '</figure>';
 }
 
-function processHtml(item) {
-  if (!item.process || !item.process.length) return "";
-  var html = "";
-  item.process.forEach(function (p, i) {
+// Taped-down snapshots: photos, or { video, poster } items that play large when clicked.
+function snapsHtml(list, title) {
+  return list.map(function (p, i) {
     var tilt = ' style="--tilt:' + (i % 2 ? 2.5 : -2) + 'deg"';
     if (p.video) {
-      html += '<button type="button" class="snap snap-video"' + tilt + ' data-video="' + p.video + '" aria-label="Play a video of ' + esc(item.title) + ' in progress"><img src="' + p.poster + '" alt="" loading="lazy" /></button>';
-      return;
+      return '<button type="button" class="snap snap-video"' + tilt + ' data-video="' + p.video + '" aria-label="Play a video of ' + esc(title) + ' in progress"><img src="' + p.poster + '" alt="" loading="lazy" /></button>';
     }
-    html += '<figure class="photo snap" style="--tilt:' + (i % 2 ? 2.5 : -2) + 'deg"><img src="' + p + '" alt="' + esc(item.title) + ' in progress" loading="lazy" /></figure>';
-  });
-  return '<div class="process"><p class="process-label">in progress</p><div class="process-row">' + html + '</div></div>';
+    return '<figure class="photo snap"' + tilt + '><img src="' + p + '" alt="' + esc(title) + ' in progress" loading="lazy" /></figure>';
+  }).join("");
+}
+
+function processHtml(item) {
+  if (!item.process || !item.process.length) return "";
+  return '<div class="process"><p class="process-label">in progress</p><div class="process-row">' + snapsHtml(item.process, item.title) + '</div></div>';
+}
+
+// Build log (item.buildLog): numbered entries, only on the "Full story" page.
+function buildLogHtml(item) {
+  if (!item.buildLog || !item.buildLog.length) return "";
+  return '<section class="build-log"><h2>Build log</h2>' + item.buildLog.map(function (e, i) {
+    return '<article class="log-entry"><p class="log-num">Entry ' + (i + 1) + '</p><h3>' + esc(e.title) + '</h3>' +
+      (e.text || []).map(function (t) { return '<p class="log-text">' + t + '</p>'; }).join("") +
+      '<div class="process-row gallery-set">' + snapsHtml(e.images || [], e.title.replace(/:\s*$/, "")) + '</div></article>';
+  }).join("") + '</section>';
 }
 
 // Audio clip buttons (item.clips). Files can be added later; missing ones say so instead of failing.
@@ -243,6 +255,7 @@ if (detailRoot && typeof achievements !== "undefined") {
       html = html + '<div class="about-text detail-more">' + found.more.map(function (m) { return '<p>' + m + '</p>'; }).join("") + '</div>';
     }
     if (bulletsHtml) { html = html + '<ul class="detail-bullets">' + bulletsHtml + '</ul>'; }
+    html = html + buildLogHtml(found);
     if (found.process && found.process.length) { html = html + '<div class="gallery-set">' + processHtml(found) + '</div>'; }
     html = html + '<div id="gallery-wrap"></div>';
     detailRoot.innerHTML = html;

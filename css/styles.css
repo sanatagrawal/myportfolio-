@@ -366,3 +366,13 @@ body.video-fill { overflow: hidden; }
 .video-pop { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: rgba(14,16,24,.93); }
 .video-pop video { max-width: 100%; max-height: 100%; }
 .video-pop-close { position: absolute; top: 14px; right: 18px; width: 40px; height: 40px; border: 0; background: none; color: #fff; font: 32px/1 system-ui, sans-serif; cursor: pointer; }
+
+/* build log on the Miniatures "Full story" page */
+.build-log { max-width: 720px; margin: 28px 0 8px; padding-top: 18px; border-top: 1.5px dashed var(--line); }
+.build-log h2 { font-size: 28px; margin: 0 0 12px; }
+.log-entry + .log-entry { margin-top: 28px; }
+.log-num { font-size: 16px; color: var(--muted); margin: 0; }
+.log-entry h3 { font-size: 22px; margin: 0 0 8px; }
+.log-text { margin: 0 0 10px; max-width: 640px; }
+.log-entry .process-row { margin-top: 14px; }
+.log-entry .snap { width: 150px; }
