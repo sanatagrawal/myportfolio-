@@ -50,11 +50,11 @@ function processHtml(item) {
 // Build log (item.buildLog): numbered entries, only on the "Full story" page.
 function buildLogHtml(item) {
   if (!item.buildLog || !item.buildLog.length) return "";
-  return '<section class="build-log"><h2>Build log</h2>' + item.buildLog.map(function (e, i) {
-    return '<article class="log-entry"><h3>Entry ' + (i + 1) + (e.title ? ': ' + esc(e.title) : '') + '</h3>' +
+  return '<details class="build-log" open><summary><h2>' + esc(item.buildLogTitle || "Build log") + '</h2></summary>' + item.buildLog.map(function (e, i) {
+    return '<details class="log-entry"><summary><h3>Entry <span class="num">' + (i + 1) + '</span>' + (e.title ? ': ' + esc(e.title) : '') + '</h3></summary>' +
       (e.text || []).map(function (t) { return '<p class="log-text">' + t + '</p>'; }).join("") +
-      '<div class="process-row gallery-set">' + snapsHtml(e.images || [], (e.title || item.title).replace(/:\s*$/, "")) + '</div></article>';
-  }).join("") + '</section>';
+      '<div class="process-row gallery-set">' + snapsHtml(e.images || [], (e.title || item.title).replace(/:\s*$/, "")) + '</div></details>';
+  }).join("") + '</details>';
 }
 
 // Audio clip buttons (item.clips). Files can be added later; missing ones say so instead of failing.
