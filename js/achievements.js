@@ -5,10 +5,13 @@
 // Optional fields (leave them out until you have them; nothing shows if they're missing):
 //   story:   `A short anecdote in your own words.`       -> shown under the main text
 //   oops:    `What went wrong / what took 5 tries.`      -> shown as a handwritten note
+//   mistakes: [{ title, text: [...] }]  -> collapsible "Mistakes" section, only on the full story page
 //   more:    [`Extra paragraph`, ...]                    -> only on the "Full story" page
 //   process: ["images/process/camper-1.jpg", ...]       -> an "in progress" photo strip
 //            a video goes in the same list as { video: "videos/clip.mp4", poster: "videos/clip-poster.jpg" }
 //   links:   [{ label: "Text", href: "page.html" }]   -> links under the text
+//   galleryMix: [{ at: 7, src: "photo.jpg" }, { at: 16, video: "clip.mp4", poster: "clip-poster.jpg" }]
+//            -> extra photos or videos mixed into the full story gallery. "at" is the spot (1 = first).
 //   buildLog: [{ title: "Name", text: [`Paragraph`, ...], images: [same kinds of items as process] }, ...]
 //            -> numbered entries, only on the "Full story" page. "title" can be left out. Add a paragraph by adding it to "text".
 //            buildLogTitle: "..." sets the heading. The log and each entry open and close when clicked.
@@ -25,7 +28,12 @@
       image: "images/achievements/miniatures.jpg",
       effect: "parts",
       hint: "click for a surprise",
-      photos: ["images/thumbs/miniatures-20.jpg", "images/thumbs/miniatures-11.jpg", "images/thumbs/miniatures-9.jpg", "images/thumbs/miniatures-19.jpg", "images/thumbs/miniatures-15.jpg"],
+      photos: ["images/thumbs/miniatures-20.jpg", "images/thumbs/miniatures-11.jpg", "images/thumbs/miniatures-9.jpg", "images/thumbs/miniatures-airport.jpg", "images/thumbs/miniatures-19.jpg", "images/thumbs/miniatures-15.jpg"],
+      stripMax: 6,
+      galleryMix: [
+        { at: 7, src: "images/achievements/miniatures-airport.jpg" },
+        { at: 16, video: "videos/miniatures-jetbridges.mp4", poster: "videos/miniatures-jetbridges-poster.jpg" },
+      ],
       summary: `7+ years building intricate, functional miniatures from household materials.`,
       long: `For over seven years I have designed and built miniatures entirely from household materials, such as cardboard, cardstock, recycled bottle caps, acrylic paint, tinfoil, q-tips, and some ingenuity. Some of my projects include:`,
       details: [
@@ -36,13 +44,29 @@
         `A miniature airport complete with jetbridges.`,
       ],
       story: `The build I’m proudest of is probably my second, modern miniature house. Sure, it’s a little rough and ready in some places and needs renovations, but some parts of it turned out so good that I’m honestly shocked. My favorite is the two balconies on the back of the house. They took a lot of effort, but they were worth it!`,
-      oops: `I tried to build a garage door on a rail that would slide up into the ceiling like a real one. It ended up janky and completely ineffective.`,
       more: [
         `A lot of household objects have turned out to be the perfect part for something. Clear bottle caps and beads make great lamp shades and lamp bodies. An old bedsheet was perfect for upholstering mini cushions. Q-tips twist into curved sink faucets without snapping. And my favorite: half of a Kinder Joy egg, painted white, became an ornate bathtub.`,
         `Plenty of stuff has had to be rebuilt, too. On one house I ripped out all the flooring, furniture, and even the kitchen and stairs on the main level to do a complete renovation.`,
       ],
       process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg", { video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
       links: [{ label: "See renders of the Sustainable Tiny Home", href: "renders/index.html" }],
+      mistakes: [
+        {
+          title: "Miniature House 2",
+          text: [
+            `I tried to build a garage door on a rail that would slide up into the ceiling like a real one. It ended up janky and completely ineffective. I think it was because it was made out of some really flimsy balsawood, and the door wasn’t even really connected to the mechanism.`,
+          ],
+        },
+        {
+          title: "Sustainable Tiny House",
+          text: [
+            `When installing the external wall of the house, I glued some of them backwards by accident (because I wasn’t paying enough attention). This was an issue because the whole roof system of the house has a tilt (the back is 4 inches tall, the front is <span class="num">4 1/8</span> inches tall) to account for hypothetical water drainage. So, I had to pry the wrong walls off, scrape off the glue, and retry. It took a long time.`,
+            `When I was gluing down the floors in the house and leveling them, I tried using Elmer’s School Glue because I figured using hot glue would leave uneven ridges and add height (this has happened to me in the past). So, I glued all the floors down with that glue. After about 10 minutes, the glue started to fail and the tiles and wood began to peel up. This was SO annoying because everything was wedged in super tight, so I had to pry everything out and use hot glue.`,
+            `I installed the back door of the house before I installed the floor. The door touches the bare plywood subfloor. However, the floor tiles are <span class="num">1/32</span> inches thick, so they would block the door completely from swinging. To fix this, I simply didn’t put any floor down in the door's swing path; I instead painted the subfloor grey to make it look like bare concrete. This works not only because I imagined that someone wouldn’t want to tramp mud and dirt onto their beautiful checkered tiles, but also because raw concrete is super trendy right now in sleek, modern homes.`,
+            `When I was installing the first bathroom sliding door (the one that goes from the bathroom to the bedroom), I had already installed two other sliding doors, so I really thought that I had it down. I created the cavity and tested the sliding door before installing it. After I put it down, I went to push the door open gently and it didn’t budge. Turns out, I had accidentally left way too much glue residue in the door’s path, and now it wasn’t moving super smooth. I had to move it in and out several times and use my knife to get rid of some of that glue to improve its function.`,
+          ],
+        },
+      ],
       buildLogTitle: "Build log: Sustainable Tiny Home",
       buildLog: [
         {

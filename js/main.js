@@ -47,6 +47,15 @@ function processHtml(item) {
   return '<div class="process"><p class="process-label">in progress</p><div class="process-row">' + snapsHtml(item.process, item.title) + '</div></div>';
 }
 
+// Collapsible "Mistakes" section, one row per project. Only used on the full story page.
+function mistakesHtml(item) {
+  if (!item.mistakes || !item.mistakes.length) return "";
+  return '<details class="build-log mistakes" open><summary><h2>Mistakes</h2></summary>' + item.mistakes.map(function (m) {
+    return '<details class="log-entry"><summary><h3>' + esc(m.title) + '</h3></summary><ul class="mistake-list">' +
+      m.text.map(function (t) { return '<li>' + t + '</li>'; }).join("") + '</ul></details>';
+  }).join("") + '</details>';
+}
+
 // Build log (item.buildLog): numbered entries, only on the "Full story" page.
 function buildLogHtml(item) {
   if (!item.buildLog || !item.buildLog.length) return "";
@@ -114,7 +123,7 @@ function makeEntry(item) {
       strip += '<figure class="photo"><img src="' + p + '" data-full="' + full(p) + '" alt="' + esc(item.title) + ' photo" loading="lazy" /></figure>';
     });
     media = '<figure class="cover"><img src="' + photos[0] + '" data-full="' + full(photos[0]) + '" alt="' + esc(item.title) + '" loading="lazy" /></figure>' +
-      (strip ? '<div class="strip">' + strip + '</div>' : '');
+      (strip ? '<div class="strip' + (Math.min(photos.length, item.stripMax || 5) === 6 ? ' strip--five' : '') + '">' + strip + '</div>' : '');
   } else {
     media = '<div class="cover cover-empty" aria-hidden="true"><span>' + esc(item.title.charAt(0)) + '</span></div>';
   }
@@ -206,6 +215,14 @@ function autoGallery(thumbPath, wrap, item) {
   if (!m) return;
   // once the photos are in, drop the item's video (if any) in as the last tile of the gallery
   loadSequence(m[1], "-", "." + m[2], null, wrap, true, function (grid) {
+    if (grid && item && item.galleryMix) {
+      item.galleryMix.forEach(function (m) {
+        var spot = grid.children[m.at - 1] || null, tile = document.createElement("div");
+        tile.innerHTML = m.video ? videoHtml({ video: { src: m.video, poster: m.poster } })
+          : '<figure class="photo"><img src="' + m.src + '" alt="" loading="lazy" /></figure>';
+        grid.insertBefore(tile.firstChild, spot);
+      });
+    }
     if (!item || !item.video) return;
     if (!grid) {
       wrap.innerHTML = '<h2 class="section-title gallery-h">Gallery</h2><div class="photo-grid"></div>';
@@ -261,7 +278,7 @@ if (detailRoot && typeof achievements !== "undefined") {
       html = html + '<div class="about-text detail-more">' + found.more.map(function (m) { return '<p>' + m + '</p>'; }).join("") + '</div>';
     }
     if (bulletsHtml) { html = html + '<ul class="detail-bullets">' + bulletsHtml + '</ul>'; }
-    html = html + linksHtml(found) + buildLogHtml(found);
+    html = html + buildLogHtml(found) + linksHtml(found) + mistakesHtml(found);
     if (found.process && found.process.length) { html = html + '<div class="gallery-set">' + processHtml(found) + '</div>'; }
     html = html + '<div id="gallery-wrap"></div>';
     detailRoot.innerHTML = html;
