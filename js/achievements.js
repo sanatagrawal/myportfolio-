@@ -11,6 +11,7 @@
 //   links:   [{ label: "Text", href: "page.html" }]   -> links under the text
 //   buildLog: [{ title: "Name", text: [`Paragraph`, ...], images: [same kinds of items as process] }, ...]
 //            -> numbered entries, only on the "Full story" page. "title" can be left out. Add a paragraph by adding it to "text".
+//            buildLogTitle: "..." sets the heading. The log and each entry open and close when clicked.
 //   clips:   [{ label: "teentaal theka", src: "sounds/tabla/teentaal-theka.mp3" }, ...]
 //            src can also be a list of files: each click plays the next one.
 //            -> play buttons under the text. Until the audio file exists, the button says "recording coming soon".
@@ -42,11 +43,17 @@
       ],
       process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg", { video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
       links: [{ label: "See renders of the Sustainable Tiny Home", href: "renders/index.html" }],
+      buildLogTitle: "Build log: Sustainable Tiny Home",
       buildLog: [
         {
-          title: "Sustainable Tiny Home",
-          text: [],
-          images: [{ video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
+          title: "The Beginning",
+          text: [`Today I had the idea to make a miniature tiny house as a small personal project. I was renovating my second miniature house, but looking at how much had to be fixed made me feel pretty overwhelmed. So, I decided to start a small new project first to get myself in the zone. I found a floor plan online to base my house off of, and then I used a 12x12 inch <span class="num">1/36</span> inch thickness sheet of basswood for the base. I scaled down the whole house to fit these exact dimensions; it made for some fractions, but luckily my ruler had the adequate markings. I decided to make the walls <span class="num">1/4</span> of an inch thick and I used a stud-like technique. By the end of the day (2 AM), I had framed and put up three out of the four walls. I added a slight ramp; the back of the house is 4 inches tall while the front is <span class="num">4 1/8</span> inches tall; this is to allow rainwater to hypothetically drain off of a flat roof. At this scale, the tilt wouldn’t be visible from the ground level.`],
+          images: ["images/process/tiny-home-start-1.jpg", "images/process/tiny-home-start-2.jpg", "images/process/tiny-home-start-3.jpg", "images/process/tiny-home-start-4.jpg", "images/process/tiny-home-start-5.jpg"],
+        },
+        {
+          title: "Renders and Doors",
+          text: [`Today, I finished framing and putting up the last and fourth external wall, which happens to be the facade of the home. I then got into creating the internal walls, dividing the kitchen, bedroom, bathroom, and mudroom. I also installed the back door and ensured that it swung properly. I also designed a system where the rest of the doors in the house slide into the walls. This was a pretty simple mechanism; I just had to leave a cavity in the wall around the doors without studs or glue residue. Most of the doors were designed this way, which not only saves space but also makes this home hypothetically wheelchair accessible. I also created some <span class="num">3D</span> renders of the house today and iterated on them; <a href="renders/index.html">they’re linked here too</a>.`],
+          images: [{ video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }, "images/process/tiny-home-doors-1.jpg", "images/process/tiny-home-doors-2.jpg"],
         },
         {
           title: "Flooring Day",

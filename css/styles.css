@@ -369,13 +369,19 @@ body.video-fill { overflow: hidden; }
 
 /* build log on the Miniatures "Full story" page */
 .build-log { max-width: 720px; margin: 28px 0 8px; padding-top: 18px; border-top: 1.5px dashed var(--line); }
-.build-log h2 { font-size: 28px; margin: 0 0 12px; }
-.log-entry + .log-entry { margin-top: 28px; }
-.log-entry h3 { font-size: 22px; margin: 0 0 8px; }
+.build-log h2 { font-size: 28px; margin: 0; }
+.build-log summary { display: flex; align-items: center; gap: 12px; padding: 8px 0; cursor: pointer; list-style: none; }
+.build-log summary::-webkit-details-marker { display: none; }
+.build-log summary::before { content: ""; flex: none; width: 9px; height: 9px; margin: 0 3px; border: solid var(--accent); border-width: 0 2.5px 2.5px 0; transform: rotate(-45deg); transition: transform .15s; }
+.build-log[open] > summary::before, .log-entry[open] > summary::before { transform: rotate(45deg); }
+.build-log summary:hover h2, .build-log summary:hover h3 { color: var(--accent); }
+.log-entry { border-top: 1px solid var(--line); }
+.log-entry[open] { padding-bottom: 22px; }
+.log-entry h3 { font-size: 22px; margin: 0; }
 .log-text { margin: 0 0 10px; max-width: 640px; }
 .log-entry .process-row { margin-top: 14px; }
 .log-entry .snap { width: 150px; }
-.log-text .num { font-family: Kalam, cursive; } /* the handwritten 3 is hard to read in fractions */
+.build-log .num { font-family: Kalam, cursive; white-space: nowrap; } /* the handwritten 3 is hard to read in fractions */
 .entry-link { margin: 10px 0; }
 .render-grid { margin-bottom: 36px; }
 .render-grid .photo { aspect-ratio: auto; background: var(--card); }
