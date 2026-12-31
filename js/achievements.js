@@ -8,8 +8,9 @@
 //   more:    [`Extra paragraph`, ...]                    -> only on the "Full story" page
 //   process: ["images/process/camper-1.jpg", ...]       -> an "in progress" photo strip
 //            a video goes in the same list as { video: "videos/clip.mp4", poster: "videos/clip-poster.jpg" }
-//   buildLog: [{ title: "Name:", text: [`Paragraph`, ...], images: [same kinds of items as process] }, ...]
-//            -> numbered entries, only on the "Full story" page. Add a paragraph by adding it to "text".
+//   links:   [{ label: "Text", href: "page.html" }]   -> links under the text
+//   buildLog: [{ title: "Name", text: [`Paragraph`, ...], images: [same kinds of items as process] }, ...]
+//            -> numbered entries, only on the "Full story" page. "title" can be left out. Add a paragraph by adding it to "text".
 //   clips:   [{ label: "teentaal theka", src: "sounds/tabla/teentaal-theka.mp3" }, ...]
 //            src can also be a list of files: each click plays the next one.
 //            -> play buttons under the text. Until the audio file exists, the button says "recording coming soon".
@@ -40,11 +41,17 @@
         `Plenty of stuff has had to be rebuilt, too. On one house I ripped out all the flooring, furniture, and even the kitchen and stairs on the main level to do a complete renovation.`,
       ],
       process: ["images/process/miniatures-house2-1.jpg", "images/process/miniatures-house2-2.jpg", "images/process/miniatures-house2-3.jpg", "images/process/miniatures-chessboard.jpg", { video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
+      links: [{ label: "See renders of the Sustainable Tiny Home", href: "renders/index.html" }],
       buildLog: [
         {
-          title: "Sustainable Tiny Home:",
+          title: "Sustainable Tiny Home",
           text: [],
           images: [{ video: "videos/miniatures-3d-model.mp4", poster: "videos/miniatures-3d-model-poster.jpg" }, "images/process/miniatures-plywood-1.jpg", "images/process/miniatures-plywood-2.jpg", { video: "videos/miniatures-sliding-doors.mp4", poster: "videos/miniatures-sliding-doors-poster.jpg" }],
+        },
+        {
+          title: "Flooring Day",
+          text: [`Today I finished installing all of the flooring in the house. It consists of two types: the classic black and white checkerboard tiles and regular dark-stain hardwood. They’re both made of basswood. I had a slight hiccup with the tile in the mudroom; I accidentally cut it about <span class="num">1/4</span> inch too short, which led to it not being aligned. That was pretty annoying, but I found a solution that only involved a few extra measurements and a few extra cuts; it was adding a thin strip of tile to fill the gap. I had these floors in ginormous sheets that I had made for an earlier project (I decided to sacrifice that project and use the floors for this one instead). When I finished the floors, I was able to finish the shower in the bathroom as well, using green subway tiles (I love the way it turned out). Finally, I had another hiccup where the tiles, being <span class="num">1/32</span> inches thick, were blocking the back door from swinging fully. So, I simply didn’t tile the floor in its swing radius and painted it grey to simulate concrete.`],
+          images: ["images/process/tiny-home-floors-1.jpg", "images/process/tiny-home-floors-2.jpg", "images/process/tiny-home-floors-3.jpg", "images/process/tiny-home-floors-4.jpg"],
         },
       ],
       gallery: ["images/achievements/miniatures-1.jpg", "images/achievements/miniatures-2.jpg", "images/achievements/miniatures-3.jpg"],

@@ -371,8 +371,13 @@ body.video-fill { overflow: hidden; }
 .build-log { max-width: 720px; margin: 28px 0 8px; padding-top: 18px; border-top: 1.5px dashed var(--line); }
 .build-log h2 { font-size: 28px; margin: 0 0 12px; }
 .log-entry + .log-entry { margin-top: 28px; }
-.log-num { font-size: 16px; color: var(--muted); margin: 0; }
 .log-entry h3 { font-size: 22px; margin: 0 0 8px; }
 .log-text { margin: 0 0 10px; max-width: 640px; }
 .log-entry .process-row { margin-top: 14px; }
 .log-entry .snap { width: 150px; }
+.log-text .num { font-family: Kalam, cursive; } /* the handwritten 3 is hard to read in fractions */
+.entry-link { margin: 10px 0; }
+.render-grid { margin-bottom: 36px; }
+.render-grid .photo { aspect-ratio: auto; background: var(--card); }
+.render-grid .photo img { height: auto; aspect-ratio: 4 / 3; }
+.render-grid figcaption { position: relative; padding: 4px 8px 6px; text-align: center; background: var(--card); }

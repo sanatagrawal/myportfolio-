@@ -3,7 +3,7 @@
 // Underline the nav link for the page you're on.
 (function () {
   var page = location.pathname.split("/").pop() || "index.html";
-  if (page === "detail.html") page = "achievements.html";
+  if (page === "detail.html" || /\/renders(\/|$)/.test(location.pathname)) page = "achievements.html";
   var links = document.querySelectorAll(".nav-links a");
   for (var i = 0; i < links.length; i++) {
     if (links[i].getAttribute("href") === page) links[i].setAttribute("aria-current", "page");
@@ -51,9 +51,9 @@ function processHtml(item) {
 function buildLogHtml(item) {
   if (!item.buildLog || !item.buildLog.length) return "";
   return '<section class="build-log"><h2>Build log</h2>' + item.buildLog.map(function (e, i) {
-    return '<article class="log-entry"><p class="log-num">Entry ' + (i + 1) + '</p><h3>' + esc(e.title) + '</h3>' +
+    return '<article class="log-entry"><h3>Entry ' + (i + 1) + (e.title ? ': ' + esc(e.title) : '') + '</h3>' +
       (e.text || []).map(function (t) { return '<p class="log-text">' + t + '</p>'; }).join("") +
-      '<div class="process-row gallery-set">' + snapsHtml(e.images || [], e.title.replace(/:\s*$/, "")) + '</div></article>';
+      '<div class="process-row gallery-set">' + snapsHtml(e.images || [], (e.title || item.title).replace(/:\s*$/, "")) + '</div></article>';
   }).join("") + '</section>';
 }
 
@@ -96,6 +96,11 @@ function clipsHtml(item) {
   });
 })();
 
+// Extra links under the text (item.links)
+function linksHtml(item) {
+  return (item.links || []).map(function (l) { return '<p class="entry-link"><a class="more" href="' + l.href + '">' + esc(l.label) + ' →</a></p>'; }).join("");
+}
+
 // small hand-drawn arrow for the "click me" notes
 var HINT_ARROW = '<svg viewBox="0 0 40 36" width="40" height="36"><path d="M5 6 C 20 3, 32 8, 28 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M34.9 20.3 L28 26 L24.1 17.9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -132,6 +137,7 @@ function makeEntry(item) {
           : '') +
       '</div>' +
       clipsHtml(item) +
+      linksHtml(item) +
       (item.story ? '<div class="story"><h4>The story</h4><p>' + item.story + '</p></div>' : '') +
       (item.oops ? '<p class="oops">' + item.oops + '</p>' : '') +
       '<a class="more" href="detail.html?id=' + item.id + '">Full story + all photos →</a>' +
@@ -255,7 +261,7 @@ if (detailRoot && typeof achievements !== "undefined") {
       html = html + '<div class="about-text detail-more">' + found.more.map(function (m) { return '<p>' + m + '</p>'; }).join("") + '</div>';
     }
     if (bulletsHtml) { html = html + '<ul class="detail-bullets">' + bulletsHtml + '</ul>'; }
-    html = html + buildLogHtml(found);
+    html = html + linksHtml(found) + buildLogHtml(found);
     if (found.process && found.process.length) { html = html + '<div class="gallery-set">' + processHtml(found) + '</div>'; }
     html = html + '<div id="gallery-wrap"></div>';
     detailRoot.innerHTML = html;
